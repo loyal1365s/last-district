@@ -1,6 +1,9 @@
 extends Node3D
 const Berth = preload("res://benchmark/berth.gd")
 const FACE = preload("res://reborn/fa.ttf")
+var audio:=preload("res://benchmark/harbor_audio.gd").new()
+var route:=preload("res://benchmark/traverse.gd").new()
+var moving:=OS.get_environment("LD_ROUTE")=="1"
 var site := Berth.new()
 var body := CharacterBody3D.new()
 var eye := Camera3D.new()
@@ -22,6 +25,7 @@ const VIEWS = [
 
 func _ready():
 	add_child(site)
+	add_child(audio)
 	add_child(body)
 	var collider:=CollisionShape3D.new()
 	var shape:=CapsuleShape3D.new()
@@ -59,7 +63,7 @@ func _ready():
 			return
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 		RenderingServer.frame_post_draw.connect(record)
-		place()
+		if not moving:place()
 	else:
 		Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 
@@ -79,8 +83,10 @@ func record():
 	var now:=Time.get_ticks_usec()
 	if frame>180:samples.append(now-last)
 	last=now
-	if frame<420:return
-	var name:String=VIEWS[station][2]
+	if moving:
+		if route.tick<route.END:return
+	elif frame<420:return
+	var name:String="moving" if moving else VIEWS[station][2]
 	var image:=get_viewport().get_texture().get_image()
 	if image==null or image.get_size()!=Vector2i(1920,1080) or image.save_png(output.path_join(name+".png"))!=OK:
 		get_tree().quit(3)
@@ -89,12 +95,12 @@ func record():
 	if not f:
 		get_tree().quit(4)
 		return
-	f.store_string(JSON.stringify({"view":name,"renderer":RenderingServer.get_current_rendering_method(),"gpu":RenderingServer.get_video_adapter_name(),"engine":Engine.get_version_info().string,"frame_us":samples,"estimated_video_bytes":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED),"draw_calls":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)}))
+	f.store_string(JSON.stringify({"view":name,"distance":route.path_length,"ticks":route.tick,"size":[image.get_width(),image.get_height()],"renderer":RenderingServer.get_current_rendering_method(),"gpu":RenderingServer.get_video_adapter_name(),"engine":Engine.get_version_info().string,"frame_us":samples,"estimated_video_bytes":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED),"draw_calls":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)}))
 	f.close()
 	samples.clear()
 	station+=1
 	frame=0
-	if station==VIEWS.size():get_tree().quit()
+	if moving or station==VIEWS.size():get_tree().quit()
 	else:place.call_deferred()
 
 func _input(e):
@@ -117,11 +123,20 @@ func can_open():
 	return body.position.x<8.65 and (body.position+Vector3.UP*1.3).distance_to(site.switch_at)<2.1
 
 func _physics_process(dt):
+	var start:=body.position
+	if review and moving and frame>=180:
+		route.advance(self,dt)
+		if route.failure!="":
+			push_error(route.failure)
+			get_tree().quit(5)
+			return
 	if not review:
 		var dir:=Vector3.ZERO
 		if Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
 			dir=Vector3(float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),0,float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W))).normalized().rotated(Vector3.UP,eye.rotation.y)
 		move_body(dir,dt,Input.is_physical_key_pressed(KEY_SHIFT))
+	var delta:=body.position-start
+	audio.update(body.position,Vector2(delta.x,delta.z).length() if body.is_on_floor() else 0.0,site.opened and site.gate.position.y<7.84)
 	var line:="Find the amber control beside customs" if not fa else "پنل زرد کنار درِ گمرک را پیدا کنید"
 	if can_open():line="F   /   Raise shutter" if not fa else "با کلید \u2066F\u2069 در را باز کنید"
 	if site.opened:line="Inspect the cable store" if not fa else "انبار کابل را بررسی کنید"
