@@ -17,7 +17,18 @@ func finish(color: String, kind: int) -> Material:
 	var key := color+str(kind)
 	if materials.has(key): return materials[key]
 	var mat: Material
-	if kind == 5 or kind == 6:
+	if kind==1 and ResourceLoader.exists("res://benchmark/diff.jpg"):
+		var road:=ShaderMaterial.new()
+		road.shader=preload("res://benchmark/road.gdshader")
+		for pair in [["diffuse_map","diff"],["normal_map","nor_gl"],["arm_map","arm"]]:
+			var tex:=load("res://benchmark/%s.jpg"%pair[1]) as Texture2D
+			if not tex or tex.get_size()!=Vector2(2048,2048):
+				push_error("Invalid asphalt map: "+str(pair[1]))
+				return null
+			road.set_shader_parameter(pair[0],tex)
+		print("BERTH_PBR_2048")
+		mat=road
+	elif kind == 5 or kind == 6:
 		var simple := StandardMaterial3D.new()
 		simple.albedo_color=Color(color)
 		if kind==5:
