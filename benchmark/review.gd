@@ -115,21 +115,9 @@ func _physics_process(dt):
 		var dir:=Vector3.ZERO
 		if Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
 			dir=Vector3(float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),0,float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W))).normalized().rotated(Vector3.UP,eye.rotation.y)
-		var v:=dir*(6.0 if Input.is_physical_key_pressed(KEY_SHIFT) else 3.2)
-		body.velocity=Vector3(v.x,body.velocity.y-22*dt,v.z)
-		# Step up onto the low quay curb only where the raised sweep is clear.
-		var travel:=v*dt
-		if body.is_on_floor() and dir!=Vector3.ZERO and body.test_move(body.transform,travel):
-			var raised:=body.transform.translated(Vector3.UP*.17)
-			if not body.test_move(body.transform,Vector3.UP*.17) and not body.test_move(raised,travel):
-				body.position.y+=.17
-		body.move_and_slide()
-		body.position.x=clampf(body.position.x,-15,24.4)
-		body.position.z=clampf(body.position.z,-44,44)
-		if body.position.x>9 and abs(body.position.z)>15:body.position.x=9
-		if body.position.y< -1:body.position=Vector3(-3,.1,24)
+		move_body(dir,dt,Input.is_physical_key_pressed(KEY_SHIFT))
 	var line:="Find the amber control beside customs" if not fa else "پنل زرد کنار درِ گمرک را پیدا کنید"
-	if can_open():line="F   /   Raise shutter" if not fa else "با کلید ⁦F⁩ در را باز کنید"
+	if can_open():line="F   /   Raise shutter" if not fa else "با کلید \u2066F\u2069 در را باز کنید"
 	if site.opened:line="Inspect the cable store" if not fa else "انبار کابل را بررسی کنید"
 	if site.opened and body.position.x>14:line="Cable store reached" if not fa else "به انبار کابل رسیدید"
 	label.layout_direction=Control.LAYOUT_DIRECTION_RTL if fa else Control.LAYOUT_DIRECTION_LTR
@@ -150,3 +138,18 @@ func radar():
 	var f:=-eye.global_basis.z
 	hud.draw_circle(c,5,Color.WHITE)
 	hud.draw_line(c,c+Vector2(f.x,f.z).normalized()*17,Color.WHITE,3)
+
+func move_body(dir:Vector3,dt:float,fast:bool):
+	var v:=dir*(6.0 if fast else 3.2)
+	body.velocity=Vector3(v.x,body.velocity.y-22*dt,v.z)
+	# Step up onto the low quay curb only where the raised sweep is clear.
+	var travel:Vector3=v*dt
+	if body.is_on_floor() and dir!=Vector3.ZERO and body.test_move(body.transform,travel):
+		var raised:=body.transform.translated(Vector3.UP*.17)
+		if not body.test_move(body.transform,Vector3.UP*.17) and not body.test_move(raised,travel):
+			body.position.y+=.17
+	body.move_and_slide()
+	body.position.x=clampf(body.position.x,-15,24.4)
+	body.position.z=clampf(body.position.z,-44,44)
+	if body.position.x>9 and abs(body.position.z)>15:body.position.x=9
+	if body.position.y< -1:body.position=Vector3(-3,.1,24)
