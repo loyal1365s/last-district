@@ -4,6 +4,7 @@ const FACE = preload("res://reborn/fa.ttf")
 var audio:=preload("res://benchmark/harbor_audio.gd").new()
 var route:=preload("res://benchmark/traverse.gd").new()
 var moving:=OS.get_environment("LD_ROUTE")=="1"
+var cast:=preload("res://benchmark/cast.gd").new()
 var car:=preload("res://benchmark/estate.gd").new()
 var driving:=false
 var exiting:=false
@@ -29,6 +30,7 @@ const VIEWS = [
 func _ready():
 	add_child(site)
 	add_child(audio)
+	add_child(cast)
 	add_child(car)
 	car.position=Vector3(2,.02,17)
 	add_child(body)
@@ -70,6 +72,14 @@ func _ready():
 		RenderingServer.frame_post_draw.connect(record)
 		if not moving:place()
 	else:
+		var models:=[]
+		for id in ["mara","foreman","courier","watch"]:
+			var path:="res://benchmark/cast/%s.tscn"%id
+			if ResourceLoader.exists(path):models.append(path)
+		if models.size()==4:
+			if not cast.install(self,models.map(func(path):return load(path).instantiate())):
+				push_error("Unsupported cast")
+				get_tree().quit(9)
 		Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 
 func place():
@@ -151,14 +161,18 @@ func board():
 func _input(e):
 	if review or exiting:return
 	if not driving and e is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
-		eye.rotation.y-=e.screen_relative.x*.0028
-		eye.rotation.x=clampf(eye.rotation.x-e.screen_relative.y*.0028,-1.2,1.2)
+		var look:Node3D=cast.pivot if cast.active else eye
+		look.rotation.y-=e.screen_relative.x*.0028
+		look.rotation.x=clampf(look.rotation.x-e.screen_relative.y*.0028,-1.2,1.2)
+	if e is InputEventMouseButton and e.button_index==MOUSE_BUTTON_RIGHT:cast.aiming=e.pressed
 	if e is InputEventMouseButton and e.pressed:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	if e is InputEventKey and e.pressed and not e.echo:
 		match e.physical_keycode:
 			KEY_ESCAPE:
 				if Input.mouse_mode==Input.MOUSE_MODE_VISIBLE:finish_run()
 				else:Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+			KEY_Q:cast.shoulder*=-1
+			KEY_G:cast.armed=not cast.armed
 			KEY_L:fa=not fa
 			KEY_F:
 				if can_open():site.opened=true
@@ -183,14 +197,16 @@ func _physics_process(dt):
 			get_tree().quit(5)
 			return
 	if not review:
+		var yaw:=cast.pivot.rotation.y if cast.active else eye.rotation.y
 		var dir:=Vector3.ZERO
 		if Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
-			dir=Vector3(float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),0,float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W))).normalized().rotated(Vector3.UP,eye.rotation.y)
+			dir=Vector3(float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),0,float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W))).normalized().rotated(Vector3.UP,yaw)
 		if driving:
-			dir=dir.rotated(Vector3.UP,-eye.rotation.y)
+			dir=dir.rotated(Vector3.UP,-yaw)
 			car.drive(dt,-dir.z,-dir.x,Input.is_physical_key_pressed(KEY_SPACE) or Input.mouse_mode!=Input.MOUSE_MODE_CAPTURED)
 			body.position=car.position
 		else:move_body(dir,dt,Input.is_physical_key_pressed(KEY_SHIFT))
+		cast.update(self,dt)
 		audio.drive(car.position,car.speed,driving)
 	var delta:=body.position-start
 	audio.update(body.position,Vector2(delta.x,delta.z).length() if not driving and body.is_on_floor() else 0.0,site.opened and site.gate.position.y<7.84)
