@@ -29,5 +29,13 @@ func run():
 	if pos.distance_to(npc.position)>.12 or scene.eye.fov<64:
 		quit(5)
 		return
+	scene.body.position=Vector3(-3,.08,24)
+	scene.review=true
+	scene.moving=true
+	scene.frame=180
+	for i in 645:await physics_frame
+	if scene.route.tick!=640 or scene.route.failure!="" or absf(scene.cast.pivot.rotation.y+PI*.5)>.01:
+		quit(6)
+		return
 	print("PASS: approach stop and aim recovery")
 	scene.finish_run()
