@@ -16,7 +16,8 @@ func advance(scene,dt:float):
 		scene.site.opened=true
 	elif tick>=507 and tick<547:dir=Vector3.FORWARD
 	elif tick>=547:dir=Vector3.RIGHT
-	scene.eye.rotation.y=-PI*.5*smoothstep(155,215,tick)
+	var look:Node3D=scene.cast.pivot if scene.cast.active else scene.eye
+	look.rotation.y=-PI*.5*smoothstep(155,215,tick)
 	var before:Vector3=scene.body.position
 	scene.move_body(dir,dt,true)
 	path_length+=before.distance_to(scene.body.position)
