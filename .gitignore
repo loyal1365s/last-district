@@ -1,1 +1,22 @@
+# Godot 4 regenerates imported assets and editor state. Keep .uid and export_presets.cfg.
 .godot/
+*.translation
+export_credentials.cfg
+export.cfg
+*.tmp
+*.log
+*.pck
+*.exe
+/build/
+/builds/
+/dist/
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.keystore
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
