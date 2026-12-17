@@ -4,6 +4,9 @@ const FACE = preload("res://reborn/fa.ttf")
 var audio:=preload("res://benchmark/harbor_audio.gd").new()
 var route:=preload("res://benchmark/traverse.gd").new()
 var moving:=OS.get_environment("LD_ROUTE")=="1"
+var car:=preload("res://benchmark/estate.gd").new()
+var driving:=false
+var exiting:=false
 var site := Berth.new()
 var body := CharacterBody3D.new()
 var eye := Camera3D.new()
@@ -26,6 +29,8 @@ const VIEWS = [
 func _ready():
 	add_child(site)
 	add_child(audio)
+	add_child(car)
+	car.position=Vector3(2,.02,17)
 	add_child(body)
 	var collider:=CollisionShape3D.new()
 	var shape:=CapsuleShape3D.new()
@@ -100,29 +105,76 @@ func record():
 	samples.clear()
 	station+=1
 	frame=0
-	if moving or station==VIEWS.size():get_tree().quit()
+	if moving or station==VIEWS.size():finish_run()
 	else:place.call_deferred()
 
+func finish_run():
+	if exiting:return
+	exiting=true
+	set_physics_process(false)
+	if RenderingServer.frame_post_draw.is_connected(record):
+		RenderingServer.frame_post_draw.disconnect(record)
+	audio.queue_free()
+	var deadline:=Time.get_ticks_msec()+200
+	while Time.get_ticks_msec()<deadline:
+		await get_tree().process_frame
+	get_tree().quit()
+
+func at_door()->bool:
+	var p:=car.to_local(body.position)
+	return absf(p.x)<2.3 and absf(p.z)<1.1 and absf(p.y)<.6
+
+func board():
+	if driving:
+		if absf(car.speed)>.15:return
+		var query:=PhysicsShapeQueryParameters3D.new()
+		query.shape=body.get_child(0).shape
+		query.exclude=[body.get_rid()]
+		for side in [-1,1]:
+			var pos:=car.to_global(Vector3(side*1.65,.18,0))
+			query.transform=Transform3D(Basis.IDENTITY,pos+Vector3.UP*.92)
+			if not get_world_3d().direct_space_state.intersect_shape(query).is_empty():continue
+			body.position=pos
+			body.velocity=Vector3.ZERO
+			body.collision_layer=1
+			body.collision_mask=1
+			body.reset_physics_interpolation()
+			eye.make_current()
+			driving=false
+			return
+	elif at_door():
+		driving=true
+		body.collision_layer=0
+		body.collision_mask=0
+		car.camera.make_current()
+
 func _input(e):
-	if review:return
-	if e is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
+	if review or exiting:return
+	if not driving and e is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
 		eye.rotation.y-=e.screen_relative.x*.0028
 		eye.rotation.x=clampf(eye.rotation.x-e.screen_relative.y*.0028,-1.2,1.2)
 	if e is InputEventMouseButton and e.pressed:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	if e is InputEventKey and e.pressed and not e.echo:
 		match e.physical_keycode:
 			KEY_ESCAPE:
-				if Input.mouse_mode==Input.MOUSE_MODE_VISIBLE:get_tree().quit()
+				if Input.mouse_mode==Input.MOUSE_MODE_VISIBLE:finish_run()
 				else:Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 			KEY_L:fa=not fa
 			KEY_F:
 				if can_open():site.opened=true
-			KEY_R:body.position=Vector3(-3,.1,24)
+			KEY_E:pending_board=true
+			KEY_R:
+				if not driving:body.position=Vector3(-3,.1,24)
+
+var pending_board:=false
 
 func can_open():
 	return body.position.x<8.65 and (body.position+Vector3.UP*1.3).distance_to(site.switch_at)<2.1
 
 func _physics_process(dt):
+	if pending_board:
+		pending_board=false
+		board()
 	var start:=body.position
 	if review and moving and frame>=180:
 		route.advance(self,dt)
@@ -134,13 +186,21 @@ func _physics_process(dt):
 		var dir:=Vector3.ZERO
 		if Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
 			dir=Vector3(float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),0,float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W))).normalized().rotated(Vector3.UP,eye.rotation.y)
-		move_body(dir,dt,Input.is_physical_key_pressed(KEY_SHIFT))
+		if driving:
+			dir=dir.rotated(Vector3.UP,-eye.rotation.y)
+			car.drive(dt,-dir.z,-dir.x,Input.is_physical_key_pressed(KEY_SPACE) or Input.mouse_mode!=Input.MOUSE_MODE_CAPTURED)
+			body.position=car.position
+		else:move_body(dir,dt,Input.is_physical_key_pressed(KEY_SHIFT))
+		audio.drive(car.position,car.speed,driving)
 	var delta:=body.position-start
-	audio.update(body.position,Vector2(delta.x,delta.z).length() if body.is_on_floor() else 0.0,site.opened and site.gate.position.y<7.84)
+	audio.update(body.position,Vector2(delta.x,delta.z).length() if not driving and body.is_on_floor() else 0.0,site.opened and site.gate.position.y<7.84)
 	var line:="Find the amber control beside customs" if not fa else "پنل زرد کنار درِ گمرک را پیدا کنید"
 	if can_open():line="F   /   Raise shutter" if not fa else "با کلید \u2066F\u2069 در را باز کنید"
 	if site.opened:line="Inspect the cable store" if not fa else "انبار کابل را بررسی کنید"
 	if site.opened and body.position.x>14:line="Cable store reached" if not fa else "به انبار کابل رسیدید"
+	if driving:
+		line=("ترمز و خروج با E" if fa else "Space brake  /  E exit")+"   %d km/h"%roundi(absf(car.speed)*3.6)
+	elif at_door():line="ورود به خودرو با E" if fa else "E   /   Drive"
 	label.layout_direction=Control.LAYOUT_DIRECTION_RTL if fa else Control.LAYOUT_DIRECTION_LTR
 	label.text=("BERTH  07     /     CUSTOMS" if not fa else "اسکلهٔ ۰۷     /     گمرک")+"\n"+line
 	hud.get_child(0).queue_redraw()
@@ -156,7 +216,8 @@ func radar(map:Control):
 		map.draw_rect(Rect2(origin+r.position*2,r.size*2),Color("c4bcb0"))
 	var mark:=Vector2(17,0) if site.opened else Vector2(8.7,4)
 	map.draw_circle(origin+mark*2,5,Color("ffb649"))
-	var f:=-eye.global_basis.z
+	map.draw_circle(origin+Vector2(car.position.x,car.position.z)*2,4,Color("53def2"))
+	var f:=-car.global_basis.z if driving else -eye.global_basis.z
 	map.draw_circle(c,5,Color.WHITE)
 	map.draw_line(c,c+Vector2(f.x,f.z).normalized()*17,Color.WHITE,3)
 
