@@ -13,7 +13,7 @@ func _ready():
 	add_child(c)
 	var mesh=load("res://reborn/sedan-sports.glb").instantiate()
 	add_child(mesh)
-	mesh.scale*=1.2
+	mesh.scale*=2.0
 	mesh.rotation.y=PI
 	wheels=mesh.find_children("wheel*","Node3D",true,false)
 	for s in [-1,1]:

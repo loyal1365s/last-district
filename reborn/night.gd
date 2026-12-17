@@ -44,6 +44,7 @@ func actions():
 		InputMap.action_add_event(action,e)
 
 func _ready():
+	get_tree().auto_accept_quit=false
 	if OS.get_cmdline_user_args().has("--test-night"):story.path="user://night-probe.json"
 	actions()
 	for n in [world,audio,actor,car,cam]:add_child(n)
@@ -204,6 +205,7 @@ func shoot():
 				enemies[idx].collision_layer=0
 				if story.drones.max()==0:advance()
 func _notification(what):
+	if what==NOTIFICATION_WM_CLOSE_REQUEST:shutdown()
 	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and is_instance_valid(ui) and ui.page=="play":ui.show_page("pause")
 func _input(e):
 	if e is InputEventKey and e.pressed and not e.echo:
@@ -327,4 +329,16 @@ func _physics_process(dt):
 	if driving:status=ui.num(roundi(abs(car.speed)*3.6))+" "+ui.t("km")
 	ui.hud.text=ui.t("mission")+"   •   "+ui.t("hp")+" "+ui.num(story.hp)+"    /    "+status+"\n"+ui.t("o"+str(story.stage))
 	if story.stage<5:ui.hud.text+="   "+ui.num(roundi(dist))+" "+ui.t("m")
+	if story.stage<5:
+		var delta=target()-actor.position
+		var angle=wrapf(atan2(delta.x,-delta.z)+cam.rotation.y,-PI,PI)
+		ui.hud.text+="   "+["↑","↗","→","↘","↓","↙","←","↖"][posmod(roundi(angle*4/PI),8)]
 	ui.prompt.text=tip+"\n"+(ui.t(message) if timer>0 else "")
+
+func shutdown():
+	set_physics_process(false)
+	for p in audio.get_children():
+		p.stop()
+		p.stream=null
+	await get_tree().create_timer(.35).timeout
+	get_tree().quit()

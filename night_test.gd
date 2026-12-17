@@ -77,4 +77,4 @@ func run():
 	assert(g.story.stage==5 and g.story.gun==2)
 	await wait_ticks(70)
 	print("PASS Night Tide")
-	quit()
+	await g.shutdown()

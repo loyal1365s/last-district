@@ -30,5 +30,8 @@ func fx(id,db=-10):
 func mix(dt,menu,driving,speed):
 	loops.motor.pitch_scale=.7+abs(speed)*.07
 	for id in loops:
+		if id=="motor" and not driving:
+			loops[id].volume_db=-80
+			continue
 		var on=id=="tide" or (id=="motor" and driving) or (id=="nocturne" and menu) or (id=="pursuit" and not menu)
 		loops[id].volume_db=move_toward(loops[id].volume_db,(-16 if id=="motor" else -9) if on else -60,dt*40)

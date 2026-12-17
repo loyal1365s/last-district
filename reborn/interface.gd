@@ -143,7 +143,7 @@ func choose(k):
 		"map","equip","credits","settings":
 			origin=page
 			show_page(k)
-		"exit":get_tree().quit()
+		"exit":g.shutdown()
 		"gun0","gun1","gun2":
 			g.equip(int(k.right(1)))
 			show_page("play")
