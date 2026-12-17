@@ -6,12 +6,11 @@ var cam = preload("res://orbit.gd").new()
 var panel := Label.new()
 var dot := Label.new()
 var playing := false
-var testing := "--course" in OS.get_cmdline_user_args()
 
 func solid(x,z,w,h,l,color,base=0.0):
 	var body := StaticBody3D.new()
 	add_child(body)
-	body.position = Vector3(x,base+h/2,z)
+	body.position = Vector3(x,base+h/2.0,z)
 	var shape := BoxShape3D.new()
 	shape.size = Vector3(w,h,l)
 	var col := CollisionShape3D.new()
