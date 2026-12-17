@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$Godot)
+param([Parameter(Mandatory=$true)][string]$Godot, [switch]$StudyOnly)
 $ErrorActionPreference = 'Stop'
 $Godot = (Resolve-Path $Godot).Path
 $src = Split-Path $PSScriptRoot -Parent
@@ -7,6 +7,15 @@ $stage = Join-Path $out 'stage'
 New-Item -ItemType Directory -Path "$stage\benchmark","$stage\reborn" | Out-Null
 Write-Host "Internal evidence directory $out"
 Copy-Item "$PSScriptRoot\*.gd","$PSScriptRoot\*.tscn","$PSScriptRoot\*.gdshader" "$stage\benchmark"
+if (Test-Path "$PSScriptRoot\cast") {
+    Copy-Item "$PSScriptRoot\cast" "$stage\benchmark" -Recurse
+}
+if (!$StudyOnly) {
+    foreach ($role in @('mara','foreman','courier','watch')) {
+        if (!(Test-Path "$stage\benchmark\cast\$role.tscn")) {throw "Missing $role. No candidate evaluation allowed."}
+    }
+}
+Copy-Item "$src\reborn\OFL.txt" $out
 $maps=@{
     diff='28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c'
     nor_gl='ffe49db71a0fd34c1e259625df66a302a237597d6ef655307987ec4e45bc6f21'
@@ -63,6 +72,7 @@ try {
                 try {
                     if ($img.Width -ne 1920 -or $img.Height -ne 1080) {throw "Invalid resolution $dir"}
                 } finally {$img.Dispose()}
+                if ($mode -eq 'moving' -and !$StudyOnly -and !$sample.cast_active) {throw "Inactive cast"}
                 $us=@($sample.frame_us | ForEach-Object {[double]$_} | Sort-Object)
                 $n=$us.Count
                 if ($n -lt 100 -or $us[0] -le 0) {throw "Insufficient valid samples $dir"}
@@ -70,6 +80,7 @@ try {
                 if ($mode -eq 'moving' -and ($sample.ticks -ne 640 -or $sample.distance -lt 40)) {throw "Short route $dir"}
                 $slow=$us | Select-Object -Last ([int][math]::Ceiling($n/100.0))
                 $results+=[pscustomobject]@{
+                    StudyOnly=[bool]$StudyOnly
                     Renderer=$method
                     View=$view
                     GPU=$gpu
