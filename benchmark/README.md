@@ -1,31 +1,54 @@
-# Berth 07 · internal environment study
+# Berth 07 · internal development only
 
-Tracks #12. In progress. The campaign entry point remains Night.tscn. No final art approval or public distribution.
+[Issue 12](https://github.com/loyal1365s/last-district/issues/12) remains open. Night.tscn is still the campaign entry. This study has no approved humans. It must not be sent as a candidate.
 
-## Reproduce
+## Local reproduction
 
-From the repository root with Godot 4.8 stable, import first and run the inspection scene.
+From an imported Godot 4.8 stable checkout run
 
 ```sh
 godot --headless --editor --import
 godot --headless --fixed-fps 60 -s tests/berth_route.gd
+godot --headless --fixed-fps 60 -s tests/berth_motion.gd
+godot --headless --fixed-fps 60 -s tests/berth_drive.gd
 godot benchmark/Berth.tscn
 ```
 
-Mouse turns the inspection camera. WASD moves and Shift runs. Walk forward along the road, turn right toward the yellow control on the warehouse wall and press F within reach. Enter through the raised shutter and follow the amber map dot. L switches Persian and English. R returns to the street without closing the gate. Escape releases the pointer, click captures it again and a second Escape quits.
+WASD moves and Shift runs. Use F at the yellow customs control. Enter through the raised shutter and follow the amber dot. L changes language. R returns to the street on foot. Escape releases the mouse, click recaptures it, second Escape quits. Approach the estate at (2, 0, 17) from the side. E enters or exits when stopped, W/S accelerate or reverse, A/D steer and Space brakes. The cyan dot marks the vehicle.
 
-## Windows evidence run
+The unpopulated scene defaults to inspection view. Four self-contained UAL-compatible scenes under benchmark/cast named mara, foreman, courier and watch (.tscn) enable the shoulder camera. RMB aims, G toggles weapon stance and Q changes shoulder. Delivery still requires hero assets, distinct crew, correct skin weights and rest poses, weapon sockets, driver and entry animations, close camera and occlusion review, grounded turns, health and ammunition integration. No scores are assigned.
 
-Install matching 4.8 stable export templates. From a Windows PowerShell console in the checkout, adjust the editor path and run
+## Test-only skeletal fixture
+
+Use an isolated copy of the project outside version control. Copy the two glTF files from [the Quaternius Standard mirror](https://github.com/J-Ponzo/gltf-universal-animation-library/tree/HEAD/glTF) under fixtures/ at that copy's root. Verify SHA-256 before importing. Keep this directory out of all game exports.
+
+| File | SHA-256 |
+| --- | --- |
+| AnimationLibrary_Godot_Standard.gltf | 0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765 |
+| AnimationLibrary_Godot_Standard.bin | 6e65377d81558333c4093dbb144a48fd19019343d82b1a3a7992a98ec0e0543c |
+
+Run the import command above and repeat the test command with tests/berth_rig.gd and tests/berth_cast.gd. Missing fixtures exit with code 2. These checks cover animation tracks, upper-body masking parameters, camera transition, crew proximity response and a full scripted route. The mannequin never becomes production art.
+
+## Windows evidence protocol
+
+Requires an interactive Windows session, Godot 4.8 editor and matching Windows export templates. Stage on a connected workstation. Only staging needs downloads. From the checkout run
 
 ```powershell
-.\benchmark\Compare.ps1 -Godot 'C:\Godot\Godot_v4.8-stable_win64.exe'
+.\benchmark\Compare.ps1 -Godot 'C:\Godot\Godot_v4.8-stable_win64.exe' -StudyOnly
 ```
 
-The temporary project exports only the inspection scene and its font. Keep the printed temporary directory, GPU driver version, OS build and commit ID together. Inspect both logs, four paired PNGs, raw JSON and comparison.csv. Check the same GPU and actual 1920 × 1080 frames. Each view discards 180 frames and samples 240 frame intervals. These are stationary throughput samples. Repeat three times and inspect shadows, rust aliasing, water stability, RTL shaping and doorway exposure while walking separately. Estimated video memory is engine telemetry and may be unsupported. Do not rank renderers from a failed run.
+Omit -StudyOnly for a future candidate. Missing cast files must block that run. Preserve the printed temporary directory, exact branch commit, OS build, drivers.json, editor and binary hashes. Match the adapter reported by Godot to the correct driver entry, especially on hybrid systems. Reject ambiguous adapters. Inspect logs and decode both AVI files end to end before accepting evidence. Check for stutter, clipping, RTL readability, reflections, door motion, shadow acne, visible texture repetition, foot sliding and audio dropouts. The static views isolate architecture. The moving route exercises the player physics and installed cast. It is not a recorded human play session. Capture a separate manual drive and close-up inspection before approval.
 
-## Evidence and limits
+Both renderers use the same EXE. Each still drops 180 warmup frames and samples 240 intervals. Moving runs drop 180 frames and then run 640 physics ticks. Average FPS is one million divided by mean frame microseconds. The 1% low uses the mean duration of the slowest ceiling(N/100) intervals. P99 uses nearest rank. Individual intervals are retained. The final draw call count and estimated video memory are snapshots, not peaks. Zero or unavailable telemetry is unknown. Movies use separate fixed 30 FPS runs excluded from statistics. Repeat three times under identical power and thermal conditions. Compare 1080p PNGs manually. No Windows automation, film, performance or shader output has been validated here.
 
-Godot 4.8 stable Linux headless, code at 63eee61 and route test at 957d1d2. The automated route drove the physical capsule through the production movement function at 60 ticks per second. Remote switch use failed as expected, the closed shutter blocked passage at x 8.54 and after activation the capsule reached x 16.04 on the interior floor. Physical keyboard and mouse input remain unverified. Capture refused a headless run with exit 2. Isolated Windows release export produced PE32+ x86-64 and separate PCK. Linux Godot loaded the pack for 30 frames.
+## Provenance and disposition
 
-Windows execution, PowerShell automation, GPU shaders, screenshots, performance and visual quality remain unverified. This scene has no hero rig, crowd, drivable vehicle or combat HUD. Geometry and shader are authored here. The existing project font is reused. Review font notices before redistributing. Keep the milestone open.
+- [Poly Haven Asphalt 02](https://polyhaven.com/a/asphalt_02), [CC0](https://polyhaven.com/license). Windows staging checks SHA-256 for untouched 2048 × 2048 diffuse, OpenGL normal and packed AO/roughness/metallic JPEGs. The road shader adjusts wetness and uses the first two packed channels. Local checkouts without downloads use the old procedural shader. The Windows comparison rejects that fallback.
+- [Quaternius Universal Animation Library](https://quaternius.itch.io/universal-animation-library), CC0 per the mirror README and LICENSE. Unmodified Godot standard fixture, 53 bones. Imported loop names lose the suffix. Runtime graph blends idle, walk, jog and sprint with spine-filtered pistol stances. No mannequin redistribution planned.
+- Original project geometry, estate loft, trim, wheel assemblies and temporary synthesized mono cues. No third-party samples. Replace these audio drafts after listening trials. No final vehicle finish, suspension, opening doors or cockpit approval.
+- Existing Vazirmatn from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/vazirmatn), unmodified SIL OFL 1.1. Preserve reborn/OFL.txt and all engine notices with any future distribution.
+- [MakeHuman exports](https://static.makehumancommunity.org/oldsite/faq/can_i_sell_models_created_with_makehuman.html) remain a human source candidate only. Audit every add-on, clothing mesh, hair and texture individually and retarget to the tested rest pose. [Khronos Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/CarConcept/LICENSE.md) was not imported. Its concept design and attribution/trademark review make it unsuitable for the current unmarked working estate. No new external prop pack was imported.
+
+## Evidence ledger
+
+Linux Godot 4.8 headless. 0569a1c and 6bd3302 introduced sound and motion tests. The route measured 44.22 m with 50 step triggers, gate movement and store bus transition. 38141ba exercised proximity, chase camera, steering, moving exit rejection, braking and return to foot at 30, 60 and 120 simulated frame schedules. b42af96 and e11913c introduced the rig and bone checks. The four-instance test observed 1.85 m NPC travel, approach stop and 48 degree aim. These tests do not establish animation or sound quality. Normal test cleanup succeeded. An abrupt --quit-after pack probe still warns about eight live audio objects. Investigate shutdown in native Windows before acceptance. The tree-sitter PowerShell grammar parsed Compare.ps1 only. Native execution remains outstanding.
