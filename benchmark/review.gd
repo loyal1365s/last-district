@@ -64,14 +64,7 @@ func _ready():
 	label.add_theme_constant_override("outline_size",6)
 	output=OS.get_environment("LD_CAPTURE")
 	review=not output.is_empty()
-	if review:
-		if DisplayServer.get_name()=="headless" or DirAccess.make_dir_recursive_absolute(output)!=OK:
-			get_tree().quit(2)
-			return
-		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-		RenderingServer.frame_post_draw.connect(record)
-		if not moving:place()
-	else:
+	if moving or not review:
 		var models:=[]
 		for id in ["mara","foreman","courier","watch"]:
 			var path:="res://benchmark/cast/%s.tscn"%id
@@ -80,6 +73,14 @@ func _ready():
 			if not cast.install(self,models.map(func(path):return load(path).instantiate())):
 				push_error("Unsupported cast")
 				get_tree().quit(9)
+	if review:
+		if DisplayServer.get_name()=="headless" or DirAccess.make_dir_recursive_absolute(output)!=OK:
+			get_tree().quit(2)
+			return
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+		RenderingServer.frame_post_draw.connect(record)
+		if not moving:place()
+	else:
 		Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 
 func place():
@@ -110,7 +111,7 @@ func record():
 	if not f:
 		get_tree().quit(4)
 		return
-	f.store_string(JSON.stringify({"view":name,"distance":route.path_length,"ticks":route.tick,"size":[image.get_width(),image.get_height()],"renderer":RenderingServer.get_current_rendering_method(),"gpu":RenderingServer.get_video_adapter_name(),"engine":Engine.get_version_info().string,"frame_us":samples,"estimated_video_bytes":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED),"draw_calls":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)}))
+	f.store_string(JSON.stringify({"view":name,"cast_active":cast.active,"distance":route.path_length,"ticks":route.tick,"size":[image.get_width(),image.get_height()],"renderer":RenderingServer.get_current_rendering_method(),"gpu":RenderingServer.get_video_adapter_name(),"engine":Engine.get_version_info().string,"frame_us":samples,"estimated_video_bytes":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED),"draw_calls":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)}))
 	f.close()
 	samples.clear()
 	station+=1
@@ -206,8 +207,8 @@ func _physics_process(dt):
 			car.drive(dt,-dir.z,-dir.x,Input.is_physical_key_pressed(KEY_SPACE) or Input.mouse_mode!=Input.MOUSE_MODE_CAPTURED)
 			body.position=car.position
 		else:move_body(dir,dt,Input.is_physical_key_pressed(KEY_SHIFT))
-		cast.update(self,dt)
 		audio.drive(car.position,car.speed,driving)
+	cast.update(self,dt)
 	var delta:=body.position-start
 	audio.update(body.position,Vector2(delta.x,delta.z).length() if not driving and body.is_on_floor() else 0.0,site.opened and site.gate.position.y<7.84)
 	var line:="Find the amber control beside customs" if not fa else "پنل زرد کنار درِ گمرک را پیدا کنید"
