@@ -27,12 +27,13 @@ func drive_input(dt: float, heading: float, aim: bool):
 func step(dt: float, heading: float, axes: Vector2, pace: float, aim: bool):
 	var dir := Vector3(axes.x,0,axes.y).rotated(Vector3.UP, heading)
 	var planar := Vector3(velocity.x,0,velocity.z).move_toward(dir*pace,dt*28)
-	velocity = planar + Vector3.UP * (minf(velocity.y,0)-dt*22)
+	velocity = planar + Vector3.UP * (velocity.y-dt*22)
 	move_and_slide()
 	if aim:
 		rotation.y = heading
 	elif dir.length_squared() > 0.01:
 		rotation.y = lerp_angle(rotation.y, atan2(-dir.x,-dir.z), 1-exp(-14*dt))
+	if model.has_node("AnimationPlayer"):return
 	var speed := get_real_velocity().length()
 	stride += speed*dt*2.1
 	for i in 4:

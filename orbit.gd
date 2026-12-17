@@ -36,16 +36,16 @@ func look(pixels: Vector2):
 	yaw = wrapf(yaw - pixels.x * scale_factor, -PI, PI)
 	pitch = clampf(pitch + pixels.y * scale_factor * (1 if invert_y else -1), -1.13, 1.25)
 
-func follow(feet: Vector3, aim: bool, dt: float):
+func follow(feet: Vector3, aim: bool, dt: float, driving := false):
 	var weight := 1.0 - exp(-18.0 * dt)
 	rotation.y = lerp_angle(rotation.y, yaw, weight)
 	rotation.x = lerp_angle(rotation.x, pitch, weight)
 	blend = lerpf(blend, float(aim), weight)
 	shoulder = lerpf(shoulder, side * lerpf(0.30,0.76,blend), weight)
 	fov = lerpf(68,52,blend)
-	var pivot := feet + Vector3.UP * 1.57
+	var pivot := feet + Vector3.UP * (2.1 if driving else 1.57)
 	# Sweep the complete diagonal so the shoulder cannot bypass a wall.
-	var arm := basis.z * lerpf(3.9,1.85,blend) + basis.x * shoulder
+	var arm := basis.z * (6.7 if driving else lerpf(3.9,1.85,blend)) + basis.x * shoulder
 	probe.transform = Transform3D(Basis.IDENTITY,pivot)
 	probe.motion = arm
 	var safe := get_world_3d().direct_space_state.cast_motion(probe)[0] * arm.length()
