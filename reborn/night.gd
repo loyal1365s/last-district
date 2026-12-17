@@ -179,6 +179,13 @@ func spark(p,color):
 	l.light_energy=6
 	l.omni_range=2.5
 	create_tween().tween_property(l,"light_energy",0,.22).finished.connect(l.queue_free)
+func exposed_to(drone):
+	var chest=actor.global_position+Vector3.UP*1.35
+	if drone.global_position.distance_to(chest)>=23:return false
+	# Ignore the drone layer and the occupied vehicle, but respect parked cover.
+	var query=PhysicsRayQueryParameters3D.create(drone.global_position,chest,1 if driving else 5)
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
 func shoot():
 	var k=story.gun
 	if not k or driving or cooldown>0 or draw_time>0 or reload_time>0:return
@@ -307,7 +314,7 @@ func _physics_process(dt):
 			var drone=enemies[i]
 			if not drone.visible:continue
 			drone.position.y=2.6+sin(elapsed*2+i)*.45
-			if drone.position.distance_to(actor.position)<23 and incoming<=0:
+			if incoming<=0 and exposed_to(drone):
 				incoming=2.5
 				story.hp-=6
 				audio.fx("hit")

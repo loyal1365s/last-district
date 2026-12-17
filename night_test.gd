@@ -48,6 +48,14 @@ func run():
 	await wait_ticks(2)
 	g.vehicle()
 	assert(not g.driving and g.story.stage==2)
+	var guard=g.enemies[0]
+	var original=guard.position
+	guard.position=Vector3(26,3,-68)
+	a.position=Vector3(26,0,-52)
+	assert(not g.exposed_to(guard))
+	a.position=Vector3(26,0,-73)
+	assert(g.exposed_to(guard))
+	guard.position=original
 	g.shoot()
 	assert(g.story.mag[0]==0)
 	g.equip(1)
