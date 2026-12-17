@@ -1,0 +1,66 @@
+extends Node3D
+const Performer=preload("res://benchmark/performer.gd")
+var hero:Performer
+var crew:Array[CharacterBody3D]=[]
+var direction:=[1,-1,1]
+var arm:SpringArm3D
+var pivot:Node3D
+var aiming:=false
+var shoulder:=1.0
+var armed:=false
+var active:=false
+
+func install(scene,models:Array)->bool:
+	if models.size()!=4:return false
+	hero=Performer.new()
+	arm=SpringArm3D.new()
+	pivot=Node3D.new()
+	scene.body.add_child(hero)
+	if not hero.bind(models[0]):return false
+	scene.body.add_child(pivot)
+	pivot.position.y=1.53
+	pivot.add_child(arm)
+	arm.spring_length=3.15
+	arm.add_excluded_object(scene.body.get_rid())
+	scene.eye.reparent(arm,false)
+	scene.eye.position=Vector3.ZERO
+	for i in 3:
+		var npc:=CharacterBody3D.new()
+		var shape:=CollisionShape3D.new()
+		shape.shape=scene.body.get_child(0).shape
+		shape.position.y=.92
+		npc.add_child(shape)
+		var performer:=Performer.new()
+		npc.add_child(performer)
+		add_child(npc)
+		npc.position=[Vector3(-8,.2,16),Vector3(-10,.2,-12),Vector3(7.4,.2,-10)][i]
+		if not performer.bind(models[i+1]):return false
+		crew.append(npc)
+	active=true
+	return true
+
+func update(scene,dt:float):
+	if not active:return
+	var weight:=1-exp(-11*dt)
+	var zoom:bool=aiming and not scene.driving
+	hero.visible=not scene.driving
+	hero.animate(dt,scene.body.velocity,pivot.rotation.y,zoom,armed)
+	arm.position.x=lerpf(arm.position.x,shoulder*(.52 if zoom else .28),weight)
+	arm.spring_length=lerpf(arm.spring_length,1.58 if zoom else 3.15,weight)
+	scene.eye.fov=lerpf(scene.eye.fov,48 if zoom else 65,weight)
+	for i in crew.size():
+		var npc:=crew[i]
+		var d:Vector3=scene.body.position-npc.position
+		var waiting:=d.length()<2.45
+		if npc.position.z>27:direction[i]=-1
+		if npc.position.z< -26:direction[i]=1
+		var step:=Vector3.BACK*float(direction[i])
+		for other in crew:
+			if other!=npc and npc.position.distance_to(other.position)<1.4 and step.dot(other.position-npc.position)>0:
+				waiting=true
+		npc.velocity=Vector3.DOWN*2 if waiting else step*(1.12+.14*i)+Vector3.DOWN*2
+		npc.move_and_slide()
+		if npc.is_on_wall():direction[i]*=-1
+		var actor:=npc.get_child(1) as Performer
+		actor.animate(dt,npc.velocity,0,false,false)
+		if waiting:actor.rotation.y=lerp_angle(actor.rotation.y,atan2(-d.x,-d.z),weight)
