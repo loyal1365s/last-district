@@ -47,4 +47,8 @@ func run():
 		quit(5)
 		return
 	print("PASS: switch range, closed gate, shutter and interior")
+	scene.queue_free()
+	await process_frame
+	OS.delay_msec(150)
+	await process_frame
 	quit()
