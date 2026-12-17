@@ -39,7 +39,12 @@ func _ready():
 	add_child(layer)
 	layer.add_child(hud)
 	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	hud.draw.connect(radar)
+	var map:=Control.new()
+	map.position=Vector2(1050,490)
+	map.size=Vector2(204,204)
+	map.clip_contents=true
+	hud.add_child(map)
+	map.draw.connect(radar.bind(map))
 	hud.add_child(label)
 	label.position=Vector2(36,38)
 	label.size=Vector2(610,100)
@@ -69,6 +74,7 @@ func place():
 
 func record():
 	if station>=VIEWS.size():return
+	if station==3 and site.gate.position.y<7.84:return
 	frame+=1
 	var now:=Time.get_ticks_usec()
 	if frame>180:samples.append(now-last)
@@ -122,22 +128,22 @@ func _physics_process(dt):
 	if site.opened and body.position.x>14:line="Cable store reached" if not fa else "به انبار کابل رسیدید"
 	label.layout_direction=Control.LAYOUT_DIRECTION_RTL if fa else Control.LAYOUT_DIRECTION_LTR
 	label.text=("BERTH  07     /     CUSTOMS" if not fa else "اسکلهٔ ۰۷     /     گمرک")+"\n"+line
-	hud.queue_redraw()
+	hud.get_child(0).queue_redraw()
 
-func radar():
-	var c:=Vector2(1152,592)
+func radar(map:Control):
+	var c:=Vector2(102,102)
 	var a:=Vector2(body.position.x,body.position.z)
 	var origin:=c-a*2
-	hud.draw_rect(Rect2(c-Vector2(102,102),Vector2(204,204)),Color("081522ed"))
-	hud.draw_rect(Rect2(origin+Vector2(-31,-90),Vector2(81,180)),Color("617078"))
-	hud.draw_rect(Rect2(origin+Vector2(-13,-90),Vector2(26,180)),Color("344451"))
+	map.draw_rect(Rect2(c-Vector2(102,102),Vector2(204,204)),Color("081522ed"))
+	map.draw_rect(Rect2(origin+Vector2(-31,-90),Vector2(81,180)),Color("617078"))
+	map.draw_rect(Rect2(origin+Vector2(-13,-90),Vector2(26,180)),Color("344451"))
 	for r in site.footprints:
-		hud.draw_rect(Rect2(origin+r.position*2,r.size*2),Color("c4bcb0"))
+		map.draw_rect(Rect2(origin+r.position*2,r.size*2),Color("c4bcb0"))
 	var mark:=Vector2(17,0) if site.opened else Vector2(8.7,4)
-	hud.draw_circle(origin+mark*2,5,Color("ffb649"))
+	map.draw_circle(origin+mark*2,5,Color("ffb649"))
 	var f:=-eye.global_basis.z
-	hud.draw_circle(c,5,Color.WHITE)
-	hud.draw_line(c,c+Vector2(f.x,f.z).normalized()*17,Color.WHITE,3)
+	map.draw_circle(c,5,Color.WHITE)
+	map.draw_line(c,c+Vector2(f.x,f.z).normalized()*17,Color.WHITE,3)
 
 func move_body(dir:Vector3,dt:float,fast:bool):
 	var v:=dir*(6.0 if fast else 3.2)
