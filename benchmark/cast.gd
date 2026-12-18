@@ -5,6 +5,7 @@ var crew:Array[CharacterBody3D]=[]
 var direction:=[1,-1,1]
 var arm:SpringArm3D
 var pivot:Node3D
+var sweep:=PhysicsShapeQueryParameters3D.new()
 var aiming:=false
 var shoulder:=1.0
 var armed:=false
@@ -20,6 +21,12 @@ func install(scene,models:Array)->bool:
 	scene.body.add_child(pivot)
 	pivot.position.y=1.53
 	pivot.add_child(arm)
+	var clearance:=SphereShape3D.new()
+	clearance.radius=.13
+	arm.shape=clearance
+	sweep.shape=clearance
+	sweep.exclude=[scene.body.get_rid()]
+	sweep.margin=.015
 	arm.spring_length=3.15
 	arm.add_excluded_object(scene.body.get_rid())
 	scene.eye.reparent(arm,false)
@@ -45,7 +52,19 @@ func update(scene,dt:float):
 	var zoom:bool=aiming and not scene.driving
 	hero.visible=not scene.driving
 	hero.animate(dt,scene.body.velocity,pivot.rotation.y,zoom,armed)
-	arm.position.x=lerpf(arm.position.x,shoulder*(.52 if zoom else .28),weight)
+	# Sweep sideways before the spring arm checks backward from its offset origin.
+	var offset:=shoulder*(.52 if zoom else .28)
+	sweep.transform=Transform3D(Basis.IDENTITY,pivot.global_position)
+	sweep.motion=pivot.global_basis.x*offset
+	var safe:=get_world_3d().direct_space_state.cast_motion(sweep)[0]
+	var next:=lerpf(arm.position.x,offset,weight)
+	if next*offset<0:
+		# During a swap the previous shoulder can still be beside a wall.
+		sweep.motion=pivot.global_basis.x*next
+		next*=get_world_3d().direct_space_state.cast_motion(sweep)[0]
+	else:
+		next=signf(offset)*minf(absf(next),absf(offset)*safe)
+	arm.position.x=next
 	arm.spring_length=lerpf(arm.spring_length,1.58 if zoom else 3.15,weight)
 	scene.eye.fov=lerpf(scene.eye.fov,48 if zoom else 65,weight)
 	for i in crew.size():
