@@ -1,0 +1,51 @@
+FORMA QUICKFIT 1.3    •    WINDOWS x64    •    BLENDER 4.3.2
+
+Extract the complete ZIP into a new directory. Keep the 1.2 folder separate.
+Install Blender 4.3.2 or unpack the portable distribution as Blender/blender.exe
+next to QuickFit.cmd. https://download.blender.org/release/Blender4.3/
+Double-click QuickFit.cmd or drag blender.exe onto it. Run trusted files only.
+The launcher uses factory startup for this session and the bundled Vazirmatn font.
+No global script trust change is needed. Leave Thumbnails next to Fitting.blend.
+
+In Layout hover over the viewport, press N if the sidebar is hidden and select
+Forma. Widen the panel by dragging its left edge. Scroll to reach Wardrobe.
+Click Language to switch between English and Persian. Cycle the profile name,
+then fine-tune the 11 relative sliders. Reset returns to the balanced body.
+Click Skin tone to cycle five tints. Allow Material Preview time to compile.
+If you are in Solid mode use Z > Material Preview to see the skin shader.
+
+Click the image (or empty slot icon) in each category to open a thumbnail grid.
+Select an image to wear it. The current item name appears below the image.
+Size cycles S / M / L / XL. Remove clears just the selected slot. No Apply step.
+The field jacket works with the tee or shirt. Remove it to see every inner option.
+The suit top includes a shirt and tie. Hats and footwear have one size each.
+The extra accessories section is reserved for future items.
+Base layers are separately colored. Click each base preview to pick its color.
+An ordinary top or bottom automatically hides the corresponding base. Removing
+it restores that base with its selected color. An uncovered base stays visible.
+
+Middle mouse drag orbits, wheel zooms. Front / Side / Rear reset inspection.
+F12 renders the last inspection camera, independent of free viewport orbit.
+Triangle overlaps checks active evaluated surfaces, including hidden contacts
+inside garments. High counts can occur around the jacket, shoes and hair.
+Ease is a design estimate in cm. This is not a validated retail sizing tool.
+Close without saving to preserve the original. For manual startup open the file
+and run the embedded preview.py once from Blender's Text Editor with Alt+P.
+The bundled UI font is automatically configured only by the launcher.
+
+راهنمای فارسی
+همه فایل‌ها را در پوشه‌ای تازه استخراج کنید. پوشه نسخه قبلی را تغییر ندهید.
+بلندر ۴٫۳٫۲ را نصب کنید و فایل QuickFit.cmd را اجرا کنید. در صورت نیاز
+فایل اجرایی بلندر را روی راه‌انداز بکشید. پوشه تصاویر را جابه‌جا نکنید.
+در نمای سه‌بعدی با کلید N نوار کناری را باز کنید و برگه Forma را انتخاب کنید.
+با کلیک روی زبان، فارسی را انتخاب کنید. لبه پنل را بکشید تا عریض‌تر شود.
+روی نام فرم بدن بزنید و بعد با لغزنده‌ها تناسب اندام را تغییر دهید.
+روی رنگ پوست بزنید. برای دیدن جنس پوست، حالت پیش‌نمایش متریال را انتخاب کنید.
+در کمد لباس روی تصویر یا نماد جای خالی بزنید تا تصاویر آن دسته باز شوند.
+با انتخاب تصویر، لباس بلافاصله پوشیده می‌شود. برای تغییر سایز روی سایز بزنید.
+برداشتن کت، لباس زیر آن را حفظ می‌کند. برای دیدن همه بالاتنه‌ها ابتدا کت را بردارید.
+رنگ نیم‌تنه و لگ پایه را جداگانه با انتخاب تصویر تغییر دهید. پوشیدن لباس عادی
+لایه پایه همان بخش را پنهان می‌کند و با برداشتن آن، لایه پایه دوباره ظاهر می‌شود.
+با نگه داشتن دکمه وسط ماوس نما را بچرخانید و با چرخ ماوس بزرگ‌نمایی کنید.
+بررسی تقاطع، تماس‌های پنهان را نیز می‌شمارد. اندازه‌ها تقریبی هستند.
+برای حفظ فایل اصلی بدون ذخیره خارج شوید.
