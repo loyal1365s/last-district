@@ -160,6 +160,10 @@ func board():
 		car.camera.make_current()
 
 func _input(e):
+	if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode==KEY_F8 and not review:
+		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+		get_tree().change_scene_to_file("res://benchmark/Mara.tscn")
+		return
 	if review or exiting:return
 	if not driving and e is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
 		var look:Node3D=cast.pivot if cast.active else eye
