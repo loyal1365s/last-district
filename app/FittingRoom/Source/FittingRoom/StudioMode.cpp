@@ -1,4 +1,8 @@
 #include "StudioMode.h"
+#include "FitHUD.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
+#include "Animation/MorphTarget.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Components/RectLightComponent.h"
@@ -19,6 +23,7 @@ IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl, FittingRoom, "VirtualFitti
 AStudioMode::AStudioMode()
 {
     DefaultPawnClass = nullptr;
+    HUDClass=AFitHUD::StaticClass();
     PrimaryActorTick.bCanEverTick = true;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Plane(TEXT("/Engine/BasicShapes/Plane.Plane"));
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Ball(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
@@ -51,7 +56,12 @@ void AStudioMode::BeginPlay()
     }
     Surface(Panel,FVector(400,0,350),FRotator(90,0,0),FVector(5,12,1));
     // Light-response reference, outside the future body footprint.
-    Surface(Sphere,FVector(0,85,20),FRotator::ZeroRotator,FVector(.4));
+    Avatar=NewObject<USkeletalMeshComponent>(this);
+    Avatar->SetMobility(EComponentMobility::Movable);
+    Avatar->RegisterComponent();
+    Avatar->SetWorldLocationAndRotation(FVector::ZeroVector,FRotator(0,90,0));
+    Avatar->SetSkeletalMesh(LoadObject<USkeletalMesh>(nullptr,TEXT("/Game/Avatar/Forma.Forma")));
+    ApplyShape();
     auto Softbox = [this](FVector P,float Width,float Power)
     {
         auto* Light = GetWorld()->SpawnActor<ARectLight>(P,(FVector(0,0,110)-P).Rotation());
@@ -83,15 +93,16 @@ void AStudioMode::Tick(float DeltaSeconds)
     auto Press=[PC](FKey Key){return PC->WasInputKeyJustPressed(Key);};
     if (!Running)
     {
+        FitInput(PC);
         if (Press(EKeys::One)) { Height=91; Distance=325; Angle=0; }
-        if (Press(EKeys::Two)) { Height=158; Distance=62; Angle=0; }
+        if (Press(EKeys::Two)) { Height=Body.actual[0]-10; Distance=62; Angle=0; }
         if (Press(EKeys::Three)) { Height=20; Distance=108; Angle=0; }
         if (Press(EKeys::L))
         {
             Warm=!Warm;
             Lights[0]->SetLightColor(Warm ? FLinearColor(1,.73f,.49f) : FLinearColor::White);
         }
-        Angle=FMath::Clamp(Angle+DeltaSeconds*(PC->IsInputKeyDown(EKeys::D)-PC->IsInputKeyDown(EKeys::A)),-1.25f,1.25f);
+        Angle=FMath::UnwindRadians(Angle+DeltaSeconds*(PC->IsInputKeyDown(EKeys::D)-PC->IsInputKeyDown(EKeys::A)));
         Distance=FMath::Clamp(Distance+DeltaSeconds*110*(PC->IsInputKeyDown(EKeys::S)-PC->IsInputKeyDown(EKeys::W)),40.f,350.f);
         if (Press(EKeys::B))
         {
@@ -120,7 +131,7 @@ void AStudioMode::Tick(float DeltaSeconds)
         Last=Now;
         if (T>=75) Finish();
     }
-    const FVector Focus(0,Height==20 ? 85 : 0,Height);
+    const FVector Focus(0,0,Height);
     const FVector Pos=Focus-FVector(cos(Angle),sin(Angle),0)*Distance;
     Lens->SetActorLocationAndRotation(Pos,(Focus-Pos).Rotation());
 }
