@@ -1,6 +1,8 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
+#include "BodyFit.h"
+class USkeletalMeshComponent;
 #include "StudioMode.generated.h"
 
 class ACameraActor;
@@ -14,6 +16,13 @@ public:
     AStudioMode();
     virtual void BeginPlay() override;
     virtual void Tick(float DeltaSeconds) override;
+    FormaFit::Model Body;
+    int32 Selected=0;
+    FString Status;
+    bool Ready=false;
+    void FitInput(APlayerController* PC);
+    void ApplyShape();
+    UPROPERTY() TObjectPtr<USkeletalMeshComponent> Avatar;
 private:
     UPROPERTY() TObjectPtr<ACameraActor> Lens;
     UPROPERTY() TArray<TObjectPtr<URectLightComponent>> Lights;
