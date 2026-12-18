@@ -1,0 +1,17 @@
+{
+ "slots":{"bottom":"lower","top":"upper","outer":"upper","head":"accessories","feet":"accessories"},
+ "over":{"jacket":["tee","shirt",""]},
+ "items":{
+ "sweat":["top","male_casualsuit02",{"chest":94,"waist":86},0.8,0.0015],
+ "blazer":["top","male_elegantsuit01",{"chest":94,"waist":84},0.87,0.0018],
+ "shorts":["bottom","female_casualsuit02",{"waist":76,"hip":99,"thigh":60},0.85,0.001],
+ "skirt":["bottom","female_elegantsuit01",{"waist":76,"hip":102},0.8,0.001],
+ "fedora":["head","fedora01",{},0.9,0.001],
+ "tilted":["head","fedora_cocked",{},0.9,0.001],
+ "shoes":["feet","shoes01",{},0.95,0.001],
+ "boots":["feet","shoes03",{},0.95,0.001]
+ },
+ "labels":{
+ "en":{"upper":"Upper body","lower":"Lower body","outer":"Outer layer","accessories":"Accessories","head":"Hat","feet":"Footwear","remove":"Remove","none":"Empty","inspection":"Inspection","sweat":"Sweatshirt","blazer":"Suit jacket set","shorts":"Shorts","skirt":"Skirt","fedora":"Fedora","tilted":"Tilted fedora","shoes":"Lace-ups","boots":"Boots","trousers":"Formal trousers","autoFit":"Automatic fit","one":"One size","conflict":"Remove outer layer first","layers":"Layer fit is approximate"},
+ "fa":{"upper":"بالاتنه","lower":"پایین‌تنه","outer":"لایه بیرونی","accessories":"لوازم جانبی","head":"کلاه","feet":"کفش","remove":"برداشتن","none":"خالی","inspection":"بررسی نما","sweat":"سویشرت","blazer":"کت رسمی با پیراهن","shorts":"شلوارک","skirt":"دامن","fedora":"کلاه فدورا","tilted":"فدورای مایل","shoes":"کفش بندی","boots":"نیم‌بوت","trousers":"شلوار رسمی","autoFit":"پرو خودکار","one":"تک سایز","conflict":"ابتدا لایه بیرونی را بردارید","layers":"تطابق لایه‌ها تقریبی است"}
+ }}
