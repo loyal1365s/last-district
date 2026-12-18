@@ -1,0 +1,7 @@
+{
+ "FileVersion": 3,
+ "EngineAssociation": "5.8",
+ "Category": "Visualization",
+ "Description": "Virtual Fitting Room | Studio",
+ "Modules": [{"Name":"FittingRoom","Type":"Runtime","LoadingPhase":"Default"}]
+}
