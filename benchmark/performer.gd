@@ -28,6 +28,25 @@ func bind(actor:Node3D)->bool:
 			var path:=anim.track_get_path(i)
 			if path.get_subname_count() and skeleton.find_bone(path.get_subname(0))<0:return false
 	add_child(actor)
+	for mesh in actor.find_children("*","MeshInstance3D",true,false):
+		for layer in mesh.mesh.get_surface_count():
+			var source=mesh.mesh.surface_get_material(layer)
+			if not source is StandardMaterial3D:continue
+			var mat:StandardMaterial3D=source.duplicate()
+			match source.resource_name:
+				"Human":
+					mat.roughness=.54
+					mat.metallic_specular=.31
+					mat.subsurf_scatter_enabled=true
+					mat.subsurf_scatter_strength=.085
+				"high-poly":mat.roughness=.14
+				"ponytail01","eyelashes01","eyebrow004":
+					mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
+					mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+					mat.roughness=.57
+				"male_casualsuit05":mat.normal_scale=.78
+				_:continue
+			mesh.set_surface_override_material(layer,mat)
 	var blend:=AnimationNodeBlendTree.new()
 	var gait:=AnimationNodeBlendSpace1D.new()
 	gait.min_space=0
