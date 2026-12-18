@@ -46,3 +46,25 @@ def relax(rest,edges,anchor,k,surface,gap):
                     signed=(pt-np.asarray(hit))@np.asarray(n)
                     if signed<gap:pt+=np.asarray(n)*(gap-signed)
     return p
+
+def visual(text):
+    """Presentation forms for the Blender 4.3 label path only. Keep catalogs logical."""
+    import unicodedata as ud,re
+    if not any(ud.bidirectional(c)=='AL' for c in text):return text
+    if not hasattr(visual,'letters'):
+        visual.letters={}
+        for code in [*range(0xfb50,0xfe00),*range(0xfe70,0xff00)]:
+            parts=ud.decomposition(chr(code)).split()
+            if len(parts)==2 and parts[0] in ('<isolated>','<final>','<medial>','<initial>'):
+                visual.letters.setdefault(chr(int(parts[1],16)),{})[parts[0]]=chr(code)
+    table=visual.letters
+    out=[]
+    for i,c in enumerate(text):
+        prev=table.get(text[i-1],{}) if i else {}
+        nxt=table.get(text[i+1:i+2],{})
+        curr=table.get(c,{})
+        left='<initial>' in prev and '<final>' in curr
+        right='<initial>' in curr and '<final>' in nxt
+        shape=('<isolated>','<final>','<initial>','<medial>')[int(left)+2*int(right)]
+        if c!='\u200c':out.append(curr.get(shape,c))
+    return ''.join(reversed(re.findall(r'[-+]?[۰-۹a-zA-Z0-9٫.]+|.', ''.join(out))))
