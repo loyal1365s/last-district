@@ -6,11 +6,11 @@ namespace FormaFit {
 #include "Tapes.inl"
 // Parameters 0..6 are shape priors. Remaining six are optional cm targets.
 // A zero requested length leaves that tape unconstrained.
-inline constexpr double Low[]={0,20,45,0,-1,-1,-1,146,38,65,52,70,35};
-inline constexpr double High[]={1,62,110,1,1,1,1,194,58,125,115,130,80};
+inline constexpr double Low[]={0,20,45,0,-1,-1,-1,146,38,65,52,70,35,-1,-1};
+inline constexpr double High[]={1,62,110,1,1,1,1,194,58,125,115,130,80,1,1};
 struct Model {
-    double input[13]={0,30,65};
-    double weights[14]={};
+    double input[15]={0,30,65};
+    double weights[16]={};
     double actual[6]={};
     double residual=0;
     void measure(){
@@ -29,11 +29,12 @@ struct Model {
         }
     }
     bool solve(){
-        for(int i=0;i<13;i++){
-            if(i>=7 && input[i]==0)continue;
+        for(int i=0;i<15;i++){
+            if(i>=7 && i<13 && input[i]==0)continue;
             if(!std::isfinite(input[i])||input[i]<Low[i]||input[i]>High[i])return false;
         }
-        std::fill(weights,weights+14,0.);
+        std::fill(weights,weights+16,0.);
+        weights[14]=input[13]; weights[15]=input[14];
         weights[0]=input[0];
         weights[1]=(input[1]-30)/32.;
         weights[2]=std::max(0.,(input[2]-65)/45.);
