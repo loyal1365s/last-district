@@ -10,4 +10,7 @@ items=json.loads(data.as_string())
 items[2]=json.loads((here/'locale.json').read_text())
 data.clear()
 data.write(json.dumps(items))
+namespace={"__name__":"packing"}
+exec(bpy.data.texts["preview.py"].as_string(),namespace)
+namespace["dress"]("average","tee","trousers","M","M")
 bpy.ops.wm.save_as_mainfile(filepath=str(Path(os.environ['FIT_OUT']).resolve()/'Fitting.blend'))
