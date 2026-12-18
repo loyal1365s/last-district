@@ -40,6 +40,9 @@ for original in list(bpy.context.scene.objects):
         link(normal.outputs[0],converter.inputs[1])
         link(converter.outputs[0],bs.inputs['Normal'])
         shutil.copy2(path.with_name('female_sportsuit01_ao.png'),tex)
+    if name in ("Human","female_sportsuit01"):
+        from surface import microdetail
+        microdetail(tex,mat,name!="Human")
     original.data.materials.clear()
     original.data.materials.append(mat)
     bpy.context.view_layer.update()
