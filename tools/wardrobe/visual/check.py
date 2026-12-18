@@ -12,7 +12,7 @@ def card(n):
     setattr(s,'visual_'+slot,n)
     assert s[slot]==n and not objects[n].hide_render and getattr(s,'visual_'+slot)==n
 def pos(n):return array(objects[n].data.vertices,'co')
-assert previews and len(previews)==15
+assert previews and len(previews)==23
 for key in [*catalog,*bases]:
     assert all(t[key] for t in words.values())
     assert (Path(bpy.data.filepath).parent/'Thumbnails'/(key+'.png')).stat().st_size>1000
@@ -36,7 +36,10 @@ card('fedora');card('boots');choose('remove:head');assert s['feet']=='boots'
 choose('remove:feet')
 for base,slot in bases.items():
     choose('remove:'+slot);assert not objects[base].hide_render
+    setattr(s,'visual_'+base,'berry')
+    assert s[base]=='berry'
     choose('shade:'+base)
+    assert s[base]=='sage'
 assert all(not objects[n].hide_viewport for n in bases)
 card('tee');card('trousers')
 fingerprints=set()
