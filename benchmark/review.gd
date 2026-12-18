@@ -69,7 +69,7 @@ func _ready():
 		for id in ["mara","foreman","courier","watch"]:
 			var path:="res://benchmark/cast/%s.tscn"%id
 			if ResourceLoader.exists(path):models.append(path)
-		if models.size()==4:
+		if models.size()==1 and models[0].ends_with("/mara.tscn") or models.size()==4:
 			if not cast.install(self,models.map(func(path):return load(path).instantiate())):
 				push_error("Unsupported cast")
 				get_tree().quit(9)
