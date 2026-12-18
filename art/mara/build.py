@@ -25,7 +25,7 @@ def fetch(url, target, digest):
 
 with TemporaryDirectory() as tmp:
     root = Path(tmp)
-    fetch(f'https://codeload.github.com/makehumancommunity/mpfb2/zip/{rev}', root/'mp.zip', None)
+    fetch(f'https://codeload.github.com/makehumancommunity/mpfb2/zip/{rev}', root/'mp.zip', 'd1f46f86b23b30cbbf7131773d0d849148491aa1a9ab5b09502a4c928aba7f12')
     with ZipFile(root/'mp.zip') as z:
         if z.comment.decode() != rev:
             raise ValueError('unexpected MPFB revision')
@@ -41,11 +41,13 @@ with TemporaryDirectory() as tmp:
     for ext,digest in [('gltf','0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765'),
                        ('bin','6e65377d81558333c4093dbb144a48fd19019343d82b1a3a7992a98ec0e0543c')]:
         name = stem+'.'+ext
-        fetch('https://raw.githubusercontent.com/J-Ponzo/gltf-universal-animation-library/HEAD/glTF/'+name,
+        fetch('https://raw.githubusercontent.com/J-Ponzo/gltf-universal-animation-library/e24c23cf2a1323488a3faa226ea7ea21f644b73e/glTF/'+name,
               root/'rig'/name,digest)
     for script,inputs in [('sculpt',[]),('retarget',[str(root/'source.blend')])]:
         run([os.environ.get('BLENDER','blender'),'-b',*inputs,'-t','4','--python-exit-code','1','-P',
              str(here/(script+'.py'))],cwd=root,env=dict(os.environ,PWD=str(root)),check=True)
+    if sha256((root/"MaraBody.glb").read_bytes()).hexdigest() != "3d8de65c8215202ee637d00acf7742e52ed488b368a4aa789dc49affd67968bf":
+        raise ValueError("Unexpected Mara export. Check Blender version and platform before replacing assets.")
     dest.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(root/'MaraBody.glb',dest/'MaraBody.glb')
     (dest/'mara.tscn').write_text('''[gd_scene load_steps=2 format=3]
