@@ -12,7 +12,7 @@ var armed:=false
 var active:=false
 
 func install(scene,models:Array)->bool:
-	if models.size()!=4:return false
+	if models.size() not in [1,4]:return false
 	hero=Performer.new()
 	arm=SpringArm3D.new()
 	pivot=Node3D.new()
@@ -31,7 +31,7 @@ func install(scene,models:Array)->bool:
 	arm.add_excluded_object(scene.body.get_rid())
 	scene.eye.reparent(arm,false)
 	scene.eye.position=Vector3.ZERO
-	for i in 3:
+	for i in range(models.size()-1):
 		var npc:=CharacterBody3D.new()
 		var shape:=CollisionShape3D.new()
 		shape.shape=scene.body.get_child(0).shape
