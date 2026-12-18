@@ -10,6 +10,44 @@ def coords(block):
     block.foreach_get('co',a)
     return a.reshape(-1,3).astype(float)
 
+def shell(obj,graph,skin=False):
+    o=obj.evaluated_get(graph)
+    mesh=o.data
+    points=[o.matrix_world@v.co for v in mesh.vertices]
+    faces=[tuple(f.vertices) for f in mesh.polygons if not skin or mesh.materials[f.material_index].name=='Human']
+    return BVHTree.FromPolygons(points,faces),points,faces
+
+def clear_finish(body,top,bottom):
+    from mathutils.kdtree import KDTree
+    bpy.context.view_layer.update()
+    graph=bpy.context.evaluated_depsgraph_get()
+    skin=shell(body,graph,True)[0]
+    lower=shell(bottom,graph)[0]
+    for step in range(6):
+        upper,points,faces=shell(top,graph)
+        skin_hits=skin.overlap(upper)
+        layer_hits=lower.overlap(upper)
+        if not (skin_hits or layer_hits) or step==5:break
+        q=coords(top.data.vertices)
+        lookup=KDTree(len(q))
+        for i,v in enumerate(q):lookup.insert(v,i)
+        lookup.balance()
+        moves={}
+        for hits,surface in [(layer_hits,lower),(skin_hits,skin)]:
+            for vertex in {v for _,j in hits for v in faces[j]}:
+                point=points[vertex]
+                normal=surface.find_nearest(point)[1]
+                if surface==lower:
+                    normal=Vector((point.x,point.y+.015,0)).normalized()
+                for _,idx,dist in lookup.find_n(point,4):
+                    moves.setdefault(idx,[]).append(np.asarray(normal)*max(.3,1-dist/.06))
+        for idx,delta in moves.items():
+            q[idx]+=.003*np.mean(delta,axis=0)
+        top.data.vertices.foreach_set('co',q.astype('f').ravel())
+        top.data.update()
+        bpy.context.view_layer.update()
+    return len(skin_hits),len(layer_hits),len(skin.overlap(lower))
+
 def dress(profile,top,bottom,ts,bs):
     obj=bpy.data.objects['Forma']
     keys=obj.data.shape_keys.key_blocks
@@ -65,6 +103,9 @@ def dress(profile,top,bottom,ts,bs):
         if not upper:
             lower=garment
             tree=BVHTree.FromPolygons(p.tolist()+q.tolist(),skin+[tuple(i+len(p) for i in f) for f in faces])
+    a,b,c=clear_finish(obj,bpy.data.objects[top],bpy.data.objects[bottom])
+    results[top]=(results[top][0],a,b)
+    results[bottom]=(results[bottom][0],c,0)
     bpy.context.scene['fit']=json.dumps(results)
     return results
 
