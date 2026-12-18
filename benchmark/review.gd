@@ -206,7 +206,9 @@ func _physics_process(dt):
 			dir=dir.rotated(Vector3.UP,-yaw)
 			car.drive(dt,-dir.z,-dir.x,Input.is_physical_key_pressed(KEY_SPACE) or Input.mouse_mode!=Input.MOUSE_MODE_CAPTURED)
 			body.position=car.position
-		else:move_body(dir,dt,Input.is_physical_key_pressed(KEY_SHIFT))
+		else:
+			var walk:=Input.is_physical_key_pressed(KEY_CTRL) or (cast.active and cast.aiming)
+			move_player(dir,dt,Input.is_physical_key_pressed(KEY_SHIFT),walk)
 		audio.drive(car.position,car.speed,driving)
 	cast.update(self,dt)
 	var delta:=body.position-start
@@ -238,12 +240,22 @@ func radar(map:Control):
 	map.draw_circle(c,5,Color.WHITE)
 	map.draw_line(c,c+Vector2(f.x,f.z).normalized()*17,Color.WHITE,3)
 
+func move_player(dir:Vector3,dt:float,fast:bool,walk:bool):
+	var speed:=1.55 if walk else (6.0 if fast else 3.2)
+	var current:=Vector3(body.velocity.x,0,body.velocity.z)
+	var target:=dir.limit_length()*speed
+	var rate:=26.0 if current.dot(target)<=0 else 16.0
+	apply_motion(current.move_toward(target,rate*dt),dt)
+
+# The recorded route supplies fixed velocities for repeatable gate timing.
 func move_body(dir:Vector3,dt:float,fast:bool):
-	var v:=dir*(6.0 if fast else 3.2)
+	apply_motion(dir*(6.0 if fast else 3.2),dt)
+
+func apply_motion(v:Vector3,dt:float):
 	body.velocity=Vector3(v.x,body.velocity.y-22*dt,v.z)
 	# Step up onto the low quay curb only where the raised sweep is clear.
 	var travel:Vector3=v*dt
-	if body.is_on_floor() and dir!=Vector3.ZERO and body.test_move(body.transform,travel):
+	if body.is_on_floor() and v!=Vector3.ZERO and body.test_move(body.transform,travel):
 		var raised:=body.transform.translated(Vector3.UP*.17)
 		if not body.test_move(body.transform,Vector3.UP*.17) and not body.test_move(raised,travel):
 			body.position.y+=.17
