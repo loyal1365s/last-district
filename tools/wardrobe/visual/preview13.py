@@ -231,7 +231,7 @@ class Wear(bpy.types.Operator):
 
 class Fitting(bpy.types.Panel):
     bl_idname='FORMA_PT_fitting'
-    bl_label='Forma 01   /   1.2'
+    bl_label='Forma 01   /   1.3'
     bl_space_type='VIEW_3D'
     bl_region_type='UI'
     bl_category='Forma'
@@ -276,7 +276,8 @@ class Fitting(bpy.types.Panel):
         line(layout,t['base'])
         for name,slot in bases.items():
             box=layout.box()
-            if previews:box.template_icon(icon_value=previews[name].icon_id,scale=3.0)
+            if previews and name+'_slate' in previews:
+                box.template_icon_view(s,'visual_'+name,show_labels=True,scale=3.2,scale_popup=5.0)
             line(box,t[name]+' · '+t['covered' if s[slot] else 'on'])
             button(box,'shade:'+name,t['color']+' · '+t[s[name]])
         box=layout.box();line(box,t['inspection'])
@@ -326,6 +327,21 @@ def icon_property(slot):
     def set_value(s,value):pick(s,slot,items[slot][value-1] if value else '')
     return bpy.props.EnumProperty(items=entries,get=get,set=set_value)
 
+def palette(slot):
+    colors=list(style['colors'])
+    def entries(s,context):
+        key=(slot,s['wear_language'])
+        if key not in enum_storage:
+            text=words[s['wear_language']]
+            rows=[(c,visual(text[c]),visual(text[c]),previews[slot+'_'+c].icon_id,i) for i,c in enumerate(colors)]
+            enum_storage[key]=rows[::-1] if text['direction']=='rtl' else rows
+        return enum_storage[key]
+    def get(s):return colors.index(s[slot])
+    def set_value(s,value):
+        s[slot]=colors[value]
+        shade(s,slot)
+    return bpy.props.EnumProperty(items=entries,get=get,set=set_value)
+
 def setup_cards():
     global previews
     import bpy.utils.previews
@@ -333,6 +349,11 @@ def setup_cards():
     if all((folder/(n+'.png')).exists() for n in [*catalog,*bases]):
         previews=bpy.utils.previews.new()
         for name in [*catalog,*bases]:previews.load(name,str(folder/(name+'.png')),'IMAGE')
+        for base in bases:
+            names=[base+'_'+c for c in style['colors']]
+            if all((folder/(n+'.png')).exists() for n in names):
+                for n in names:previews.load(n,str(folder/(n+'.png')),'IMAGE')
+                setattr(bpy.types.Scene,'visual_'+base,palette(base))
     for slot in slots:setattr(bpy.types.Scene,'visual_'+slot,icon_property(slot))
 
 def register():
