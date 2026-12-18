@@ -50,6 +50,7 @@ for key in ['Idle_Loop','Walk_Loop','Jog_Fwd_Loop','Sprint_Loop','Pistol_Idle_Lo
  src.animation_data.action=a
  dest=bpy.data.actions.new(key)
  rig.animation_data.action=dest
+ previous={}
  for frame in range(int(a.frame_range[0]),int(a.frame_range[1])+1):
   bpy.context.scene.frame_set(frame)
   posed={}
@@ -66,6 +67,9 @@ for key in ['Idle_Loop','Walk_Loop','Jog_Fwd_Loop','Sprint_Loop','Pistol_Idle_Lo
    else:
     t.rotation_quaternion=rest.inverted() @ q
     t.location=rest.inverted() @ ((s.matrix.translation-s.bone.head_local)*.9)
+   if t.name in previous and t.rotation_quaternion.dot(previous[t.name])<0:
+    t.rotation_quaternion.negate()
+   previous[t.name]=t.rotation_quaternion.copy()
    t.keyframe_insert('rotation_quaternion',frame=frame)
    if t.name=='DEF-hips':t.keyframe_insert('location',frame=frame)
  rig.animation_data.action=None
