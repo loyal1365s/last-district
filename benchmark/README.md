@@ -14,7 +14,7 @@ godot --headless --fixed-fps 60 -s tests/berth_drive.gd
 godot benchmark/Berth.tscn
 ```
 
-WASD moves and Shift runs. Use F at the yellow customs control. Enter through the raised shutter and follow the amber dot. L changes language. R returns to the street on foot. Escape releases the mouse, click recaptures it, second Escape quits. Approach the estate at (2, 0, 17) from the side. E enters or exits when stopped, W/S accelerate or reverse, A/D steer and Space brakes. The cyan dot marks the vehicle.
+WASD jogs, Ctrl walks and Shift sprints. Aiming limits movement to walking speed. Use F at the yellow customs control. Enter through the raised shutter and follow the amber dot. L changes language. R returns to the street on foot. Escape releases the mouse, click recaptures it, second Escape quits. Approach the estate at (2, 0, 17) from the side. E enters or exits when stopped, W/S accelerate or reverse, A/D steer and Space brakes. The cyan dot marks the vehicle.
 
 The unpopulated scene defaults to inspection view. Four self-contained UAL-compatible scenes under benchmark/cast named mara, foreman, courier and watch (.tscn) enable the shoulder camera. RMB aims, G toggles weapon stance and Q changes shoulder. Delivery still requires hero assets, distinct crew, correct skin weights and rest poses, weapon sockets, driver and entry animations, close camera and occlusion review, grounded turns, health and ammunition integration. No scores are assigned.
 
@@ -52,3 +52,9 @@ Both renderers use the same EXE. Each still drops 180 warmup frames and samples 
 ## Evidence ledger
 
 Linux Godot 4.8 headless. 0569a1c and 6bd3302 introduced sound and motion tests. The route measured 44.22 m with 50 step triggers, gate movement and store bus transition. 38141ba exercised proximity, chase camera, steering, moving exit rejection, braking and return to foot at 30, 60 and 120 simulated frame schedules. b42af96 and e11913c introduced the rig and bone checks. The four-instance test observed 1.85 m NPC travel, approach stop and 48 degree aim. These tests do not establish animation or sound quality. Normal test cleanup succeeded. An abrupt --quit-after pack probe still warns about eight live audio objects. Investigate shutdown in native Windows before acceptance. The tree-sitter PowerShell grammar parsed Compare.ps1 only. Native execution remains outstanding.
+
+## Shoulder and gait regression checks
+
+0bc2cb7 and 6f6e701 cover the warehouse west wall at x 8.625. The old aim origin reached x 8.720 inside the wall. A lateral sphere sweep now limits it to x 8.495. The opposite shoulder opens up and the rear boom retracts to 0.293 m when turned into the wall. Four fixture rigs completed the gate route at simulated 30, 60 and 120 frame schedules in headless Godot 4.8. Check near-plane visibility and character occlusion visually on Windows.
+
+0624006 and d85cccb exercise manual movement separately from fixed route velocities. At 60 physics ticks per second diagonal travel reached 1.55, 3.2 and 6 m/s then stopped within the acceleration bound. Route, motion, driving and cast tests passed headless. The fixture run does not demonstrate natural foot placement or final character appearance.
