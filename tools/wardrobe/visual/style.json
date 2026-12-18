@@ -1,0 +1,17 @@
+{
+ "profiles":{
+ "average":{},
+ "slim":{"mass":-0.8,"midriff":-0.19,"pelvis":-0.10,"upperleg":-0.1},
+ "athletic":{"mass":-0.15,"athletic":0.84,"breadth":0.28,"bust":0.21,"midriff":-0.15,"upperarm":0.22,"calf":0.18,"upperleg":0.19},
+ "muscular":{"mass":0.27,"athletic":1,"breadth":0.51,"bust":0.38,"midriff":0.08,"upperleg":0.4,"upperarm":0.61,"calf":0.4},
+ "heavy":{"mass":0.9,"breadth":0.37,"bust":0.32,"midriff":0.31,"belly":0.34,"upperleg":0.23,"upperarm":0.22,"pelvis":0.18},
+ "curvy":{"mass":0.34,"bust":0.27,"midriff":-0.13,"pelvis":0.43,"upperleg":0.27,"belly":0.08},
+ "natural":{"mass":0.12,"breadth":-0.1,"midriff":0.1,"belly":0.16,"pelvis":0.08},
+ "broad":{"breadth":0.65},"wide":{"pelvis":0.65}},
+ "tones":{"pearl":[1.04,0.96,0.9],"sand":[0.94,0.83,0.76],"honey":[0.73,0.535,0.393],"umber":[0.395,0.245,0.177],"deep":[0.214,0.127,0.103]},
+ "colors":{"slate":[0.045,0.075,0.105],"berry":[0.29,0.045,0.075],"sage":[0.11,0.24,0.18],"ivory":[0.73,0.64,0.51]},
+ "layers":{"base_top":{"order":0,"coveredBy":"top"},"base_bottom":{"order":0,"coveredBy":"bottom"},"top":{"order":1},"bottom":{"order":1},"outer":{"order":2},"head":{"order":3},"feet":{"order":3},"accessories":{"order":3}},
+ "labels":{
+ "en":{"athletic":"Athletic","muscular":"Muscular","curvy":"Curvy","natural":"Everyday","heavy":"Broad and heavy","tone":"Skin tone","pearl":"Light","sand":"Sand","honey":"Honey","umber":"Umber","deep":"Deep","base":"Base layers","base_top":"Fitted crop","base_bottom":"Leggings","slate":"Slate","berry":"Berry","sage":"Sage","ivory":"Ivory","more":"Proportions","belly":"Abdomen","upperleg":"Thigh","upperarm":"Upper arm","calf":"Calf","covered":"Covered","on":"Worn","empty":"No additional items","head":"Headwear","feet":"Footwear","top":"Upper body","bottom":"Lower body","outer":"Outerwear","different":"Change","wardrobe":"Wardrobe","color":"Color"},
+ "fa":{"athletic":"ورزیده","muscular":"عضلانی","curvy":"انحنادار","natural":"روزمره","heavy":"درشت و پهن","tone":"رنگ پوست","pearl":"روشن","sand":"گندمی","honey":"عسلی","umber":"قهوه‌ای","deep":"تیره","base":"لباس پایه","base_top":"نیم‌تنه","base_bottom":"لگ","slate":"دودی","berry":"زرشکی","sage":"سبز","ivory":"شیری","more":"تناسب اندام","belly":"شکم","upperleg":"ران","upperarm":"بازو","calf":"ساق","covered":"پوشیده","on":"فعال","empty":"مورد دیگری موجود نیست","head":"کلاه","feet":"کفش","top":"بالاتنه","bottom":"پایین‌تنه","outer":"پوشش بیرونی","different":"تغییر","wardrobe":"کمد لباس","color":"رنگ"}
+ }}
