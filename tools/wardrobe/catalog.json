@@ -1,0 +1,7 @@
+{
+ "tee":["top","female_casualsuit01",{"chest":86,"waist":77},0.72,0.0009],
+ "shirt":["top","male_casualsuit03",{"chest":91,"waist":81},0.83,0.0012],
+ "jacket":["top","male_casualsuit05",{"chest":96,"waist":86},0.9,0.002],
+ "trousers":["bottom","male_elegantsuit01",{"waist":75,"hip":100,"thigh":60},0.8,0.0013],
+ "jeans":["bottom","female_casualsuit01",{"waist":74,"hip":98,"thigh":59},0.91,0.0015]
+}
