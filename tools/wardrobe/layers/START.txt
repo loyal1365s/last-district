@@ -1,0 +1,43 @@
+FORMA QUICKFIT 1.4  |  Windows x64  |  Blender 4.3.2
+
+راهنمای فارسی
+۱. تمام فایل‌ها را در پوشه‌ای تازه استخراج کنید. نسخهٔ ۱٫۳ را نگه دارید.
+۲. بلندر ۴٫۳٫۲ را نصب کنید و QuickFit.cmd را اجرا کنید. در صورت نیاز
+فایل blender.exe را روی راه‌انداز بکشید. فایل‌های کنار پروژه را جابه‌جا نکنید.
+۳. نشانگر را روی نمای سه‌بعدی ببرید. با N نوار راست و با T نوار چپ را باز کنید.
+در برگهٔ Forma زبان، فرم بدن، مو و پوشش را تغییر دهید. به پیش‌نمایش متریال فرصت بارگذاری بدهید.
+۴. نوار ابزار سمت چپ را از لبهٔ راستش عریض کنید. در حالت باریک، دکمهٔ تنظیمات
+را بزنید. پنل مدیریت لایه‌ها از برگهٔ Forma + در نوار سمت راست هم در دسترس است.
+۵. با کلیک روی نام لایه آن را انتخاب کنید. پنهان‌کردن انتخاب را حفظ می‌کند.
+برداشتن، جایگاه را خالی می‌کند. بازیابی آخرین انتخاب همان جایگاه را برمی‌گرداند.
+برای دیدن پیراهن، کت را مخفی کنید. برای پوشیدن لباس ناسازگار، کت را بردارید.
+با دکمهٔ ترتیب، پیراهن را داخل یا روی شلوار و چکمه را زیر یا روی پاچه قرار دهید.
+۶. روی تصویر مو بزنید. رنگ‌های آماده یا رنگ دلخواه را انتخاب کنید.
+رنگ و شفافیت نیم‌تنه و لگ جدا هستند. صفر یعنی مات و صد یعنی شفاف.
+به‌دلیل نبود بخشی از مش بدن، زیر پارچهٔ شفاف یا برداشته‌شده آستر مات می‌بینید.
+پوشیدن لباس اصلی، لایهٔ پایه و آستر همان بخش را از نمایش خارج می‌کند.
+۷. با دکمهٔ وسط ماوس نما را بچرخانید و با چرخ ماوس بزرگ‌نمایی کنید.
+برای تصویر واقعی رابط، پنل را باز کنید و از منوی Window گزینهٔ Save Screenshot را بزنید.
+تصاویر پوشهٔ Renders خروجی موتور رندر هستند. ارزیابی اندازه‌ها و تماس‌ها تقریبی است.
+
+English
+Extract everything to a new folder. Keep your 1.3 folder intact. Install Blender 4.3.2
+from https://download.blender.org/release/Blender4.3/ or put its portable Blender folder
+beside QuickFit.cmd. Double-click QuickFit.cmd or drag blender.exe onto it.
+Only run trusted bundled scripts. No add-on, Unreal, network or global auto-run setting required.
+Manual fallback: open Fitting.blend and run preview.py once from the Text Editor with Alt+P.
+The launcher also sets the included OFL font for this factory-startup session.
+
+In Layout hover over the viewport. T shows the left toolbar, N the right sidebar.
+Widen the left toolbar for layer names and actions. Its compact settings button opens
+the same controls. Alternatively open Forma + on the right. Click a layer to highlight it.
+Hide keeps the current choice. Remove clears its slot. Restore brings the last item back.
+Use the shirt or boot order action with bottoms equipped. A jacket stays outside a shirt.
+Clothing hidden beneath another garment retains its settings. Remove incompatible outerwear
+before changing to an unsupported top. The generic accessories slot is reserved.
+Choose hair and color from Forma. A custom swatch overrides the preset. The base layers
+have independent colors and transparency (0 opaque, 100 clear). An opaque lining covers
+missing body surfaces when exposed. Main garments automatically cover both base and lining.
+Use Material Preview for alpha and skin. Middle drag orbits, scroll zooms. F12 renders
+the last inspection camera. Window > Save Screenshot captures the actual UI on your PC.
+Closing without saving preserves defaults. Use Save As in the same folder to retain thumbnails.
