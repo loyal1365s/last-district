@@ -61,7 +61,14 @@ for slot in slots:
         edit.connect_material_property(node,'R' if linear else 'RGB',p)
         return node
     base=sample(color,prop.MP_BASE_COLOR,0)
-    if name in ['eyelashes03','eyebrow008','bob02']:
+    if name=='bob02':
+        tint=edit.create_material_expression(mat,ue.MaterialExpressionConstant3Vector,-630,-240)
+        tint.set_editor_property('constant',ue.LinearColor(.095,.043,.028,1))
+        mix=edit.create_material_expression(mat,ue.MaterialExpressionMultiply,-230,0)
+        edit.connect_material_expressions(base,'RGB',mix,'A')
+        edit.connect_material_expressions(tint,'',mix,'B')
+        edit.connect_material_property(mix,'',prop.MP_BASE_COLOR)
+    if name in ['eyelashes03','eyebrow008','bob02','high-poly']:
         mat.set_editor_property('blend_mode',ue.BlendMode.BLEND_MASKED)
         mat.set_editor_property('two_sided',True)
         edit.connect_material_property(base,'A',prop.MP_OPACITY_MASK)
