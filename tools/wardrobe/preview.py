@@ -99,7 +99,7 @@ class Wear(bpy.types.Operator):
             cam.location={'front':(0,-3,.82),'side':(3,0,.82),'rear':(0,3,.82)}[key]
             cam.rotation_euler=(Vector((0,0,.82))-cam.location).to_track_quat('-Z','Y').to_euler()
             context.space_data.region_3d.view_perspective='CAMERA'
-        context.area.tag_redraw()
+        if context.area:context.area.tag_redraw()
         return {'FINISHED'}
 
 class Fitting(bpy.types.Panel):
@@ -112,29 +112,28 @@ class Fitting(bpy.types.Panel):
         s=context.scene;t=local(s)
         rtl=t['direction']=='rtl'
         layout=self.layout
-        def pair(a,b):
-            return (b,a) if rtl else (a,b)
+        show=visual if rtl else str
         def line(value):
-            row=layout.row();row.alignment='RIGHT' if rtl else 'LEFT';row.label(text=value,translate=False)
+            row=layout.row();row.alignment='RIGHT' if rtl else 'LEFT';row.label(text=show(value),translate=False)
         line(t['title'])
         for key in options:
             v=s['wear_'+key]
             label=t['size' if key in ('bs','ts') else key]
             value=words[v]['name'] if key=='language' else t.get(v,v)
-            layout.operator('forma.choose',text='   ·   '.join(pair(label,value)),translate=False).action=key
-        layout.operator('forma.choose',text=t['load'],translate=False).action='load'
+            layout.operator('forma.choose',text=show('   ·   '.join((label,value))),translate=False).action=key
+        layout.operator('forma.choose',text=show(t['load']),translate=False).action='load'
         row=layout.row(align=True)
         for key in (['rear','side','front'] if rtl else ['front','side','rear']):
-            row.operator('forma.choose',text=t[key],translate=False).action=key
+            row.operator('forma.choose',text=show(t[key]),translate=False).action=key
         if s.get('dirty'):line(t['changed']);return
         line(t['ease'])
         for g,(zones,hits,layers) in json.loads(s['fit']).items():
             line(t[g])
             for zone,(_,ease,status) in zones.items():
-                label=' '.join(pair(t[zone],t[status]))
-                value=' '.join(pair(number(t,format(ease,'.1f')),t['cm']))
-                line('  '.join(pair(label,value)))
-            line('  '.join(pair(t['pairs'],number(t,hits+layers))))
+                label=' '.join((t[zone],t[status]))
+                value=' '.join((number(t,format(ease,'.1f')),t['cm']))
+                line('  '.join((label,value)))
+            line('  '.join((t['pairs'],number(t,hits+layers))))
 def register():
     initialize(bpy.context.scene)
     for cls in [Wear,Fitting]:
