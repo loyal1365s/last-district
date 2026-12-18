@@ -29,6 +29,27 @@ func run():
 	if pos.distance_to(npc.position)>.12 or scene.eye.fov<64:
 		quit(5)
 		return
+	# Warehouse west face at x=8.625. Shoulder must retract before crossing it.
+	scene.body.position=Vector3(8.2,.13,7)
+	scene.cast.aiming=true
+	for i in 45:await physics_frame
+	print("wall shoulder ",scene.cast.arm.position.x," eye ",scene.eye.global_position)
+	if scene.eye.global_position.x>8.52:
+		quit(7)
+		return
+	scene.cast.shoulder=-1
+	for i in 45:await physics_frame
+	if scene.cast.arm.position.x>-.49:
+		quit(8)
+		return
+	scene.cast.pivot.rotation.y=PI*.5
+	for i in 30:await physics_frame
+	print("rear wall clearance ",scene.cast.arm.get_hit_length())
+	if scene.cast.arm.get_hit_length()>.44:
+		quit(9)
+		return
+	scene.cast.aiming=false
+	scene.cast.shoulder=1
 	scene.body.position=Vector3(-3,.08,24)
 	scene.review=true
 	scene.moving=true
