@@ -1,0 +1,46 @@
+FORMA   /   QUICKFIT 1.2          Windows x64 • Blender 4.3.2
+
+1  Extract the entire ZIP into a new folder. Keep your 1.1 folder separate.
+   Install Blender 4.3.2 or unpack its portable build as Blender/blender.exe
+   next to QuickFit.cmd. https://download.blender.org/release/Blender4.3/
+2  Double-click QuickFit.cmd. If Blender is elsewhere, drag blender.exe onto
+   QuickFit.cmd. Only run trusted copies of this project and its scripts.
+3  In Layout, hover over the viewport and press N if the sidebar is hidden.
+   Choose Forma. Widen the panel by dragging its left edge. Scroll for more.
+4  Click the body preset to cycle, or drag individual sliders. These are
+   relative changes. Reset restores the average body and keeps the outfit.
+5  Click the item name to cycle. Click Size to step through S, M, L, XL.
+   Remove clears just that slot. Click the empty slot to wear an item again.
+   All selections update automatically. Language switches English / فارسی.
+6  The field jacket can be worn alone, over a tee or over a casual shirt.
+   Remove it to access other tops. The formal suit top includes its own
+   sewn-in shirt and tie. Hats and footwear each have two one-size variants.
+   Empty clothing slots reveal the fitted sports base underneath.
+7  Middle mouse drag orbits, wheel zooms. Front / Side / Rear reset the
+   view. F12 renders the last inspection camera, not free viewport orbit.
+   For alpha hair and fabric shading use Material Preview or F12.
+8  Estimated ease compares nominal design and body dimensions, in cm.
+   Triangle overlaps runs a separate, slower diagnostic when clicked.
+   It counts evaluated polygon contacts, including covered surfaces, and
+   resets when the fit changes. Some clipping can occur, especially under
+   shoes, hats and jackets. Do not rely on these estimates for purchases.
+9  Close without saving to preserve the default. If starting manually,
+   open Fitting.blend, go to Scripting, choose preview.py and run Alt+P
+   in the Text Editor once. Return to Layout. No global auto-run is needed.
+
+راهنمای فارسی
+فایل زیپ را کامل در پوشه‌ای تازه استخراج کنید. نسخه قبلی را نگه دارید.
+بلندر نسخه ۴٫۳٫۲ را نصب و فایل QuickFit.cmd را اجرا کنید.
+اگر بلندر پیدا نشد، فایل اجرایی آن را روی فایل راه‌انداز بکشید.
+در نمای سه‌بعدی با کلید N نوار کناری را باز کنید و برگه Forma را انتخاب کنید.
+با کلیک روی زبان، فارسی را انتخاب کنید. اگر نوشته‌ها جا نشدند پنل را عریض کنید.
+با کلیک روی فرم بدن یا کشیدن لغزنده‌ها، اندازه‌های نسبی را تغییر دهید.
+روی نام لباس کلیک کنید تا لباس بعدی نمایش داده شود. تغییرها خودکار اعمال می‌شوند.
+برای عوض کردن سایز روی سایز بزنید. «برداشتن» فقط همان مورد را برمی‌دارد.
+با کلیک روی جای خالی دوباره لباس بپوشید. لایه ورزشی پایه باقی می‌ماند.
+کت بیرونی را می‌توان روی تی‌شرت یا پیراهن پوشید. برای دسترسی به سایر
+لباس‌های بالاتنه ابتدا کت بیرونی را بردارید. کلاه و کفش مستقل هستند.
+با دکمه وسط ماوس نما را بچرخانید و با چرخ ماوس بزرگ‌نمایی کنید.
+بررسی تقاطع مثلث‌ها اختیاری و کندتر است. ممکن است بخشی از لباس‌ها در هم فرو بروند.
+اندازه‌ها تقریبی هستند و برای تعیین قطعی سایز خرید اعتبارسنجی نشده‌اند.
+برای حفظ حالت اولیه بدون ذخیره خارج شوید.
