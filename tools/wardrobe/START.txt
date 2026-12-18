@@ -1,0 +1,27 @@
+FORMA 01   |   Windows x64   |   Blender 4.3.2
+
+1. Extract the whole folder. Use Blender 4.3.2 from https://download.blender.org/release/Blender4.3/
+   Either install Blender or unpack its portable ZIP to Blender beside this file so Blender/blender.exe exists.
+2. Double-click QuickFit.cmd. You can also drag blender.exe onto QuickFit.cmd.
+   Only run the original scripts and matching project you trust. No global auto-run setting is needed.
+3. In the 3D viewport open the Forma tab on the right. Press N if the sidebar is hidden.
+   Drag its left edge to widen it. Click fields to cycle choices. Language switches English / فارسی.
+4. Choose a body preset or adjust the six shape sliders. These are relative changes, not cm.
+   Choose top, top size, bottom, bottom size. Click Apply fitting. Wait for refitting to finish.
+   Reset returns the body to average. Ease estimates are illustrative. Negative means the design is smaller.
+5. Click Front, Side or Rear. Drag the middle mouse button to orbit, wheel to zoom.
+   Use F12 for a rendered camera view. Free orbit changes the viewport, not the render camera.
+   Close without saving to keep the original clean.
+
+Manual fallback: open Fitting.blend in Blender 4.3.2. In Scripting choose preview.py
+in the Text Editor and press Alt+P with the pointer over that editor. Return to Layout.
+No Unreal, Python installation, network connection or external textures are required for the preview.
+
+راهنمای سریع
+ابتدا همه فایل‌ها را از حالت فشرده خارج کنید و بلندر نسخه ۴٫۳٫۲ را نصب کنید.
+فایل QuickFit.cmd را اجرا کنید. در صورت نیاز فایل اجرایی بلندر را روی آن بکشید.
+در نمای سه‌بعدی کلید N را بزنید و برگه Forma را باز کنید.
+با کلیک روی زبان، فارسی را انتخاب کنید. فرم بدن و اندازه‌ها را تنظیم کنید.
+لباس و سایز بالاتنه و پایین‌تنه را جداگانه انتخاب کنید و «اعمال تغییرات» را بزنید.
+برای چرخش، دکمه وسط ماوس را نگه دارید. برای بزرگ‌نمایی از چرخ ماوس استفاده کنید.
+اعداد آزادی لباس تقریبی هستند و برای انتخاب قطعی سایز خرید اعتبارسنجی نشده‌اند.
