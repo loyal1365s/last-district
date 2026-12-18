@@ -80,6 +80,37 @@ def initialize(s):
         if s.get('wear_'+key) not in values:s['wear_'+key]='M' if key in ('ts','bs') else values[0]
 def number(t,value):
     return str(value).translate(str.maketrans('0123456789.',t['digits']+t['decimal']))
+controls=('mass','stature','breadth','bust','midriff','pelvis')
+def edited(s,context):
+    s['wear_body']='custom'
+    s['dirty']=True
+def set_controls(s,name):
+    preset=profiles[name]
+    for c in controls:
+        value=preset.get(c.title(),0)
+        if c=='mass':value=preset.get('MassUp',0)-preset.get('MassDown',0)
+        setattr(s,'forma_'+c,value)
+    s['wear_body']=name
+def apply_selection(s):
+    if s['wear_body']=='custom':
+        keys=bpy.data.objects['Forma'].data.shape_keys.key_blocks
+        for key in list(keys)[1:]:key.value=0
+        keys['MassUp'].value=max(0,s.forma_mass)
+        keys['MassDown'].value=max(0,-s.forma_mass)
+        for c in controls[1:]:keys[c.title()].value=getattr(s,'forma_'+c)
+    dress(*selected(s))
+    s['dirty']=False
+def inspect_view(s,space,key):
+    cam=s.camera
+    cam.location={'front':(0,-3,.82),'side':(3,0,.82),'rear':(0,3,.82)}[key]
+    cam.rotation_euler=(Vector((0,0,.82))-cam.location).to_track_quat('-Z','Y').to_euler()
+    region=space.region_3d
+    region.view_location=(0,0,.82)
+    region.view_distance=2.65
+    region.view_rotation=cam.rotation_euler.to_quaternion()
+    region.view_perspective='ORTHO'
+    space.lock_camera=False
+
 class Wear(bpy.types.Operator):
     bl_idname='forma.choose'
     bl_label='Forma'
@@ -91,14 +122,15 @@ class Wear(bpy.types.Operator):
             values=options[key]
             prop='wear_'+key
             s[prop]=values[(values.index(s[prop])+1)%len(values)]
+            if key=='body' and s[prop]!='custom':set_controls(s,s[prop])
             if key!='language':s['dirty']=True
         elif key=='load':
-            dress(*selected(s));s['dirty']=False
+            apply_selection(s)
+        elif key=='reset':
+            set_controls(s,'average')
+            apply_selection(s)
         else:
-            cam=s.camera
-            cam.location={'front':(0,-3,.82),'side':(3,0,.82),'rear':(0,3,.82)}[key]
-            cam.rotation_euler=(Vector((0,0,.82))-cam.location).to_track_quat('-Z','Y').to_euler()
-            context.space_data.region_3d.view_perspective='CAMERA'
+            inspect_view(s,context.space_data,key)
         if context.area:context.area.tag_redraw()
         return {'FINISHED'}
 
@@ -117,6 +149,10 @@ class Fitting(bpy.types.Panel):
             row=layout.row();row.alignment='RIGHT' if rtl else 'LEFT';row.label(text=show(value),translate=False)
         line(t['title'])
         for key in options:
+            if key=='top':
+                for c in controls:
+                    layout.prop(s,'forma_'+c,text=show(t[c]),translate=False,slider=True)
+                layout.operator('forma.choose',text=show(t['reset']),translate=False).action='reset'
             v=s['wear_'+key]
             label=t['size' if key in ('bs','ts') else key]
             value=words[v]['name'] if key=='language' else t.get(v,v)
@@ -134,10 +170,28 @@ class Fitting(bpy.types.Panel):
                 value=' '.join((number(t,format(ease,'.1f')),t['cm']))
                 line('  '.join((label,value)))
             line('  '.join((t['pairs'],number(t,hits+layers))))
+def open_panel():
+    for area in bpy.context.screen.areas:
+        if area.type!='VIEW_3D':continue
+        space=area.spaces.active
+        space.show_region_ui=True
+        space.overlay.show_overlays=False
+        space.shading.type='SOLID'
+        space.shading.color_type='TEXTURE'
+        inspect_view(bpy.context.scene,space,'front')
+        for region in area.regions:
+            if region.type=='UI':
+                try:region.active_panel_category='Forma'
+                except (RuntimeError,TypeError,AttributeError):pass
+        area.tag_redraw()
 def register():
+    for c in controls:
+        bound=1 if c=='mass' else .65
+        setattr(bpy.types.Scene,'forma_'+c,bpy.props.FloatProperty(min=-bound,max=bound,precision=2,update=edited))
     initialize(bpy.context.scene)
     for cls in [Wear,Fitting]:
         old=getattr(bpy.types,cls.__name__,None) or getattr(bpy.types,cls.bl_idname,None)
         if old:bpy.utils.unregister_class(old)
         bpy.utils.register_class(cls)
+    if not bpy.app.background:bpy.app.timers.register(open_panel,first_interval=.8)
 if __name__=='__main__':register()
