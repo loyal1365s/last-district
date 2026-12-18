@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="GDScript" id="Start"]
+script/source = "extends Node
+
+func _ready():
+	var args:=OS.get_cmdline_user_args()
+	var path:=\"res://Night.tscn\"
+	if args.has(\"mara\"):path=\"res://benchmark/Mara.tscn\"
+	if args.has(\"berth\"):path=\"res://benchmark/Berth.tscn\"
+	print(\"Opening \",path)
+	get_tree().change_scene_to_file.call_deferred(path)
+"
+
+[node name="Evaluation" type="Node"]
+script = SubResource("Start")
