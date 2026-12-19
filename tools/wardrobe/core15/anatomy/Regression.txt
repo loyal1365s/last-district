@@ -1,0 +1,88 @@
+TEST average length error 1.6987323760986328e-05 girth error 5.31329732211816e-06
+TEST slim length error 1.6629695892333984e-05 girth error 1.0783365766542374e-05
+TEST athletic length error 1.7821788787841797e-05 girth error 9.07638547076317e-06
+TEST muscular length error 1.8894672393798828e-05 girth error 7.122035256657e-06
+TEST heavy length error 1.6868114471435547e-05 girth error 7.248200347476086e-06
+TEST curvy length error 1.9371509552001953e-05 girth error 8.399176252282814e-06
+TEST natural length error 1.5437602996826172e-05 girth error 6.973867229476127e-06
+TEST broad length error 1.5795230865478516e-05 girth error 8.248885038142362e-06
+TEST wide length error 1.6987323760986328e-05 girth error 5.984166378425471e-06
+TEST 75 AA 86.0 75.0 outside 0.0
+TEST 75 A 88.0 75.0 outside 0.0
+TEST 75 B 90.0 75.0 outside 0.0
+TEST 75 C 92.0 75.0 outside 0.0
+TEST 75 D 94.0 75.0 outside 0.0
+TEST 75 E 96.0 75.0 outside 0.0
+TEST 75 F 98.0 75.0 outside 0.0
+TEST 75 G 100.0 75.0 outside 0.0
+TEST 75 manual 91.4 75.0 outside 0.0
+TEST 70 A 83.0 70.0 outside 0.0
+TEST 70 B 85.0 70.0 outside 0.0
+TEST 80 B 95.0 80.0 outside 0.0
+TEST 80 C 97.0 80.0 outside 0.0
+TEST 85 D 104.0 85.0 outside 0.0
+TEST 65 A 78.0 65.0 outside 0.0
+TEST 90 B 105.0 88.97 outside 0.0
+TEST 95 B 110.0 88.97 outside 0.0
+TEST 100 B 115.0 88.97 outside 0.0
+TEST six local controls
+TEST height +0.4 cm 0.400604248046875
+TEST span +0.4 cm 0.40045928955078125
+TEST waist +0.4 cm 0.3992462158203125
+TEST abdomen +0.4 cm 0.3994903564453125
+TEST hip +0.4 cm 0.39897918701171875
+TEST arm +0.4 cm 0.3999595642089844
+TEST thigh +0.4 cm 0.400604248046875
+TEST calf +0.4 cm 0.399658203125
+TEST reach +0.4 cm 0.40035247802734375
+TEST inseam +0.4 cm 0.399932861328125
+TEST rib +0.4 cm 0.39934349060058594
+TEST underbust +0.4 cm 0.399658203125
+TEST chest +0.4 cm 0.39850616455078125
+TEST clear, restore, inspection, hair, nine items, shirt size/eye/remove/restore, language, keys PASS
+TEST base average pairs 0
+TEST base slim pairs 0
+TEST base athletic pairs 0
+TEST base heavy pairs 0
+TEST SSS 0.14800000190734863
+TEST morph manual AA 0.0 inversions 0 training 0
+TEST morph manual A 0.0 inversions 0 training 0
+TEST morph manual B 0.0 inversions 0 training 0
+TEST morph manual C 0.0 inversions 0 training 0
+TEST morph manual D 0.0 inversions 0 training 0
+TEST morph manual E 0.0 inversions 0 training 0
+TEST morph manual F 0.0 inversions 0 training 0
+TEST morph manual G 0.0 inversions 0 training 0
+TEST morph 75 AA 0.0 inversions 0 training 0
+TEST morph 75 A 0.0 inversions 0 training 0
+TEST morph 75 B 0.0 inversions 0 training 0
+TEST morph 75 C 0.0 inversions 0 training 0
+TEST morph 75 D 0.0 inversions 0 training 0
+TEST morph 75 E 0.0 inversions 0 training 0
+TEST morph 75 F 0.0 inversions 0 training 0
+TEST morph 75 G 0.0 inversions 0 training 0
+TEST isolated AA cotton_set 0
+TEST isolated AA tee 0
+TEST isolated AA shirt 0
+TEST isolated AA jacket 261
+TEST isolated C cotton_set 0
+TEST isolated C tee 0
+TEST isolated C shirt 0
+TEST isolated C jacket 303
+TEST isolated F cotton_set 0
+TEST isolated F tee 0
+TEST isolated F shirt 152
+TEST isolated F jacket 357
+TEST shirt+jacket closefit stack pairs 2372
+TEST shirt+jacket regularfit stack pairs 973
+TEST shirt+jacket relaxed stack pairs 1440
+CONTACT AA shirt Forma 50 {'chest': 50}
+CONTACT AA jacket Forma 277 {'sleeve': 277}
+CONTACT AA jacket shirt 766 {'chest': 292, 'back': 12, 'waist': 200, 'sleeve': 248, 'hem': 14}
+CONTACT C shirt Forma 156 {'chest': 156}
+CONTACT C jacket Forma 277 {'sleeve': 277}
+CONTACT C jacket shirt 710 {'back': 12, 'chest': 236, 'waist': 200, 'sleeve': 248, 'hem': 14}
+CONTACT F shirt Forma 206 {'chest': 206}
+CONTACT F jacket Forma 277 {'sleeve': 277}
+CONTACT F jacket shirt 704 {'back': 12, 'chest': 234, 'waist': 196, 'sleeve': 248, 'hem': 14}
+SAVE REOPEN PASS [[0.010999999940395355, 0.012000000104308128, 0.013000000268220901], [0.023000000044703484, 0.024000000208616257, 0.02500000037252903], [0.9800000190734863, 1.0199999809265137, 1.0099999904632568], 1.0, false]
