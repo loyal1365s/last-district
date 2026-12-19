@@ -1,0 +1,33 @@
+Forma QuickFit 1.5 • Body measurements | اندازه‌های بدن
+
+بسته را در پوشه‌ای تازه استخراج کنید. Blender 4.3.2 لازم است. QuickFit.cmd را اجرا کنید.
+پوشهٔ نسخهٔ پیشین را نگه دارید. برای بازخوانی، فایل ذخیره‌شدهٔ مورد اعتماد همین پروژه
+را در کنار تصاویر کاتالوگ نگه دارید و روی راه‌انداز بکشید.
+
+در نمای سه‌بعدی N را بزنید. در Forma زیر پنل تبدیل، فرم بدن را انتخاب کنید.
+تغییر پروفایل، اصلاحات دستی و انتخاب سایز را بازنشانی می‌کند. ابتدا فرم بدن را انتخاب کنید.
+در قسمت فرم بدن روی مقدار کلیک و عدد کسری وارد کنید. واحد طول‌ها سانتی‌متر است.
+ورودی‌ها مقدار واقعی حاصل را نشان می‌دهند. مقادیر خارج از دامنه به حد مجاز می‌رسند.
+برای آزمایش ست ورزشی، لباس بالاتنه و کت را بردارید و در کاتالوگ لباس زیر ست ورزشی را بپوشید.
+در بخش اندازه‌های سینه، ابتدا بند ۷۵ و سپس کاپ دلخواه را انتخاب کنید.
+تغییر بند ممکن است عرض قفسه را عوض کند. برای ثابت‌کردن عرض، عدد عرض را دستی وارد کنید.
+برای نمونهٔ دستی دور سینه را ۹۱٫۴ وارد کنید. تغییر شش اصلاح موضعی نیز حالت دستی را فعال می‌کند.
+این اصلاحات اختلاف طول نسبت به حالت پایه‌اند. پُری جابه‌جایی موضعی است، نه حجم برحسب میلی‌لیتر.
+مقادیر مثبت و منفی اختلاف چپ و راست، دو جهت متفاوت عدم تقارن‌اند. صفر حالت متقارن است.
+خلاصهٔ اندازه‌ها فقط خواندنی است. اعداد سطر اختلاف، مقدار حاصل منهای هدف هستند.
+خطای باقی‌مانده در ۶۵A و ۱۰۰B را در Sizes.csv ببینید. سایز پیشنهادی تخمینی است.
+هنگام حذف همهٔ پوشاک، پرداخت پوشیدهٔ خنثی روی نواحی خصوصی باقی می‌ماند.
+نمای بررسی فنی آبی فقط با فرمان مربوط فعال می‌شود. رنگ آبی ست ورزشی مربوط به خود پارچه است.
+پنجرهٔ ویندوز، چیدمان واقعی فارسی و عملکرد ماوس در این محیط تأیید نشده‌اند.
+
+Extract to a new folder. Use Blender 4.3.2 and QuickFit.cmd. Keep previous versions.
+N > Forma > Body shape. Choose a profile first. A profile change resets manual corrections.
+Enter decimals in cm. Adjustable fields read back achieved values, bounded by the morph range.
+Summary values are read-only. Select the sports set without a top or jacket to inspect fitting.
+Choose a band first and then a cup. Set rib width explicitly to pin it during band edits.
+Type 91.4 into Bust for a custom measurement. Local offsets also switch to manual mode.
+Fullness is a displacement in cm, not a physical volume. Balance zero is symmetric.
+Estimated EU sizes are provisional. Residual means measured minus target. Check Sizes.csv.
+Clear Outfit retains neutral opaque surface coverage. Diagnostic blue is an explicit inspection mode.
+Save As beside the thumbnails. Drag your trusted saved project onto QuickFit.cmd to resume.
+See START.txt for the existing wardrobe and transform controls.
