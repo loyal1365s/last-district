@@ -1,0 +1,114 @@
+Forma UV UVMap vertex count 13380
+nonmanifold edges 0 inconsistent winding 0 duplicates 0
+volume 0.04935248521847957 degenerate faces 0
+Forma abdomen 402 slot 0 Human UVMap valid True
+Forma arm 998 slot 0 Human UVMap valid True
+Forma chest 684 slot 0 Human UVMap valid True
+Forma feet 2144 slot 0 Human UVMap valid True
+Forma hand 3036 slot 0 Human UVMap valid True
+Forma head 4166 slot 0 Human UVMap valid True
+Forma knee 244 slot 0 Human UVMap valid True
+Forma neck 302 slot 0 Human UVMap valid True
+Forma pelvis 406 slot 0 Human UVMap valid True
+Forma shin 356 slot 0 Human UVMap valid True
+Forma shoulders 290 slot 0 Human UVMap valid True
+Forma thigh 350 slot 0 Human UVMap valid True
+modifier Deform ARMATURE True True
+modifier TorsoCoverage MASK False False
+modifier HipCoverage MASK False False
+modifier Surface SUBSURF True True
+Human includes continuous neutral opaque coverage in designated private regions. Diagnostic only on command.
+blazer male_elegantsuit01_diffuse.png [2048, 2048] sRGB packed True []
+bob02 bob02_diffuse.png [2048, 2048] sRGB packed True []
+boots shoes03_diffuse.png [1024, 1024] sRGB packed True []
+braid01 braid01_diffuse.png [2048, 2048] sRGB packed True []
+eyebrow008 eyebrow008.png [512, 512] sRGB packed True []
+eyelashes03 eyelashes03.png [512, 512] sRGB packed True []
+fedora fedora_diffuse.png [2048, 2048] sRGB packed True []
+fedora fedora_normal.png [512, 512] Non-Color packed True []
+female_sportsuit01 female_sportsuit01_diffuse.png [2048, 2048] sRGB packed True []
+female_sportsuit01 female_sportsuit01_normal.png [1024, 1024] Non-Color packed True []
+female_sportsuit01 Knit_Roughness [1024, 1024] Non-Color packed True []
+high-poly green_eye.png [1024, 1024] sRGB packed True []
+Human young_lightskinned_female_diffuse3.png [2048, 2048] sRGB packed True ['UV Map']
+Human Skin_Roughness [1024, 1024] Non-Color packed True ['UV Map']
+Normal Map UVMap
+Human Skin_NormalGL [1024, 1024] Non-Color packed True ['UV Map']
+UV Map UVMap
+Image Texture.002 Color -> Normal Map Color
+Image Texture Color -> Blood flow Color1
+Region tint and gloss Color -> Blood flow Color2
+Blood flow Color -> Melanin tint Color1
+Complexion Color -> Melanin tint Color2
+Melanin tint Color -> Principled BSDF Base Color
+Bind UV UV -> Pore breakup Vector
+Pore breakup Fac -> Micro relief Height
+Normal Map Normal -> Micro relief Normal
+Region tint and gloss Alpha -> Region response Value
+Image Texture.001 Color -> Local roughness Value
+Region response Value -> Local roughness Value
+Pore breakup Fac -> Micro reflectance Value
+Micro reflectance Value -> Principled BSDF Specular IOR Level
+Bind UV UV -> Pore cells Vector
+Pore cells Distance -> Pore falloff Fac
+Pore falloff Color -> Pore depth Height
+Micro relief Normal -> Pore depth Normal
+Pore depth Normal -> Principled BSDF Normal
+Bind UV UV -> Oil variation Vector
+Oil variation Fac -> Oil bias Value
+Local roughness Value -> Regional finish Value
+Oil bias Value -> Regional finish Value
+Regional finish Value -> Skin gloss limits Value
+Skin gloss limits Result -> Principled BSDF Roughness
+Attribute Fac -> Math Value
+Math Value -> Pore depth Strength
+Attribute Fac -> Math.001 Value
+Math.001 Value -> Oil variation Scale
+UV Map UV -> Image Texture Vector
+UV Map UV -> Image Texture.001 Vector
+UV Map UV -> Image Texture.002 Vector
+Attribute.001 Vector -> Separate XYZ Vector
+Separate XYZ X -> Math.002 Value
+Separate XYZ Z -> Math.003 Value
+Math.003 Value -> Math.004 Value
+Math.004 Value -> Math.005 Value
+Math.002 Value -> Math.006 Value
+Math.006 Value -> Math.007 Value
+Math.005 Value -> Math.007 Value
+Separate XYZ Z -> Math.008 Value
+Math.008 Value -> Math.009 Value
+Math.009 Value -> Math.010 Value
+Math.002 Value -> Math.011 Value
+Math.011 Value -> Math.012 Value
+Math.010 Value -> Math.012 Value
+Math.007 Value -> Math.013 Value
+Math.012 Value -> Math.013 Value
+Attribute.001 Vector -> Noise Texture Vector
+Noise Texture Fac -> Bump Height
+Bump Normal -> Principled BSDF.001 Normal
+Principled BSDF BSDF -> Mix Shader Shader
+Principled BSDF.001 BSDF -> Mix Shader Shader
+Math.013 Value -> Mix Shader Fac
+Mix Shader Shader -> Material Output Surface
+jacket male_casualsuit05_diffuse.png [2048, 2048] sRGB packed True []
+jacket male_casualsuit05_normal.png [4096, 4096] Non-Color packed True []
+jeans female_casualsuit01_diffuse.png [2048, 2048] sRGB packed True []
+jeans female_casualsuit01_normal.png [4096, 4096] Non-Color packed True []
+long01 long01_diffuse.png [2048, 2048] sRGB packed True []
+ponytail01 ponytail01_diffuse.png [2048, 2048] sRGB packed True []
+shirt male_casualsuit03_diffuse.png [2048, 2048] sRGB packed True []
+shirt male_casualsuit03_normal.png [4096, 4096] Non-Color packed True []
+shoes shoes01_diffuse.png [1024, 1024] sRGB packed True []
+shoes shoes01_normal.png [1024, 1024] Non-Color packed True []
+short02 short02_diffuse.png [2048, 2048] sRGB packed True []
+shorts female_casualsuit02_diffuse.png [2048, 2048] sRGB packed True []
+shorts female_casualsuit02_normal.png [4096, 4096] Non-Color packed True []
+skirt female_elegantsuit01_diffuse.png [2048, 2048] sRGB packed True []
+skirt female_elegantsuit01_normal.png [2048, 2048] Non-Color packed True []
+sweat male_casualsuit02_diffuse.png [2048, 2048] sRGB packed True []
+sweat male_casualsuit02_normal.png [4096, 4096] Non-Color packed True []
+tee female_casualsuit01_diffuse.png [2048, 2048] sRGB packed True []
+tee female_casualsuit01_normal.png [4096, 4096] Non-Color packed True []
+tilted fedora_diffuse.png.001 [2048, 2048] sRGB packed True []
+tilted fedora_normal.png.001 [512, 512] Non-Color packed True []
+trousers male_elegantsuit01_diffuse.png [2048, 2048] sRGB packed True []
