@@ -1,0 +1,17 @@
+{
+"designs":{
+"cotton_set":["cotton",1.074,1.235,0.036,0.924,0.695,0.021,[0.25,0.38,0.42],"Cotton set","ست نخی"],
+"lace_set":["lace",1.060,1.238,0.018,0.94,0.70,0.064,[0.36,0.052,0.095],"Lace set","ست دانتل"],
+"mesh_set":["net",1.045,1.268,0.029,0.925,0.68,0.048,[0.10,0.28,0.27],"Mesh set","ست توری"],
+"seam_free":["stretch",1.056,1.246,0,0.95,0.712,0.043,[0.36,0.19,0.14],"Seamless set","ست بدون درز"],
+"training":["sport",1.018,1.299,0.055,0.955,0.60,0.006,[0.043,0.108,0.26],"Sport set","ست ورزشی"],
+"rise":["cotton",1.079,1.227,0.026,1.013,0.674,0.033,[0.22,0.068,0.14],"High waist","فاق بلند"],
+"two_piece":["swim",1.083,1.222,0.016,0.899,0.708,0.073,[0.03,0.27,0.42],"Two-piece swim","بیکینی دو تکه"],
+"one_piece":["swim",0.7,1.252,0.039,1.16,0.70,0.067,[0.041,0.25,0.2],"One-piece swim","مایوی یک‌تکه"],
+"body_suit":["stretch",0.7,1.32,0.061,1.17,0.651,0.019,[0.21,0.09,0.23],"Bodysuit","بادی یک‌تکه"]
+},
+"fabrics":{"cotton":[0.75,1,0.24],"thin":[0.55,0.66,0.16],"net":[0.59,0.94,0.18],"lace":[0.58,0.98,0.29],"stretch":[0.45,1,0.12],"sport":[0.5,1,0.2],"swim":[0.31,1,0.09]},
+"labels":{
+"en":{"under":"Underwear","cotton":"Cotton","thin":"Lightweight","net":"Mesh","lace":"Lace","stretch":"Stretch","sport":"Sports knit","swim":"Swimwear","fabric":"Fabric","position":"Position (m)","rotate":"Rotation","scale3":"Scale XYZ","adjust":"Fit allowance","lock":"Lock","unlock":"Unlock","rollback":"Undo edits","opacity":"Opacity","rough":"Roughness","regularfit":"Regular","closefit":"Close","relaxed":"Relaxed","cut":"Cut","transform":"Transform","linked":"Keep proportions","edit":"Edit selected item","resetitem":"Reset transform","check":"Coverage mask","technical":"Technical regions","face":"Face"},
+"fa":{"under":"لباس زیر","cotton":"نخی","thin":"نازک","net":"تور","lace":"دانتل","stretch":"کشسان","sport":"ورزشی","swim":"شنا","fabric":"پارچه","position":"موقعیت (متر)","rotate":"چرخش","scale3":"مقیاس سه‌محور","adjust":"آزادی فیت","lock":"قفل","unlock":"باز کردن قفل","rollback":"بازگشت تغییرات","opacity":"کدری","rough":"زبری","regularfit":"معمولی","closefit":"جذب","relaxed":"آزاد","cut":"برش","transform":"تبدیل","linked":"حفظ تناسب","edit":"ویرایش انتخاب","resetitem":"بازنشانی تبدیل","check":"ماسک پوشش","technical":"سطح فنی","face":"چهره"}
+}}
