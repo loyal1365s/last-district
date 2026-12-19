@@ -1,0 +1,13 @@
+# QuickFit 1.5 • Measurement build
+
+Rebuild from the previous 1.5-Fixes archive, using Blender 4.3.2. Copy the launcher, Start.py, notices, thumbnails and font into a new absolute FIT_OUT directory. Create its Renders directory. In tools/wardrobe/core15/cm run blender -b /path/to/previous/Fitting.blend --python-exit-code 1 -P build.py. Then run gallery.py, validate.py and savecheck.py on the new Fitting.blend in separate sessions, and savecheck.py on Scratch.blend. Do not distribute Scratch.blend. JSON configuration is embedded at build time.
+
+## Assumptions
+
+Centimetres are converted centrally from mesh metres. Target sizes use the EU model in sizing.json. For example, 75B takes the middle of 89–91 cm for bust, with 75 cm underbust. Model offsets for AA through G are 11, 13, 15, 17, 19, 21, 23 and 25 cm above nominal band. E is the app's DD/E option. This is an editable approximation and does not establish cross-brand equivalence. UK and US are not implemented. Reference https://www.wolford.com/en-gb/size-guide
+
+Distances are computed on the deformed control surface before render subdivision, in the default pose. Tapes are convex envelopes of interpolated rest-edge landmarks projected to the tape plane. They avoid measuring between the breasts. Bust takes the largest of three paths at neutral heights 118, 119 and 120 cm. Underbust uses 110.6 cm. Width is the transverse underbust span. These paths move with the mesh. They are not verified anatomical landmarks on every body. The shoulder span is an external breadth. Arm length uses three approximate surface landmarks. Leg length is projected hip to ankle. Inseam is crotch to ground. Right arm and leg represent paired limb measurements. No assumption of medical accuracy.
+
+The independent check reads the evaluated Blender mesh with final smoothing temporarily off. It reuses the same landmark definitions and computes lengths separately and perimeters via monotone-chain hulls. Small errors quantify computational consistency, not accuracy against a person or the smoothed rendered silhouette. The UV audit checks assigned indices, valid loop coordinates, topology and shader connections. It does not certify every island seam. Region bins in Material-UV.txt are approximate. Every body polygon uses Human. Neutral opaque modesty shading is part of that shader. No blue inspection material is assigned in normal mode. There is no nude photorealistic output.
+
+Regression logs are from Linux background Blender. No native Windows or interactive GUI screenshots, RTL layout or mouse verification. Images are CPU Cycles renders. The blue sports outfit is clothing. The clear state is demonstrated in explicit technical inspection mode. The normal scene is restored for the clothing comparisons.
