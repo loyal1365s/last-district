@@ -1,0 +1,73 @@
+QuickFit 1.5 • Fitting fixes • Evaluation only
+Linux, Blender 4.3.2, CPU Cycles. No Windows run. No interactive GUI capture.
+The Xorg attempt failed with "Cannot establish any listening sockets".
+The numerical operators, not the mouse gizmo, were exercised. Undo/redo in UI untested.
+One connected manifold. 12,262 Human faces, 1,116 technical faces on the same body.
+No substitute liner mesh. Technical material assignments explain blue regions.
+Clear Outfit removes all clothing from the active stack, retains reusable hidden catalog
+objects, and keeps hair, face and body settings. Diagnostic view is deliberately blue.
+See Materials.txt for per-object slot use and packed texture names, resolutions and color spaces.
+Explicit UVMap for skin albedo, roughness and normal. No collapsed UV faces detected.
+No claim of seamless color at every UV island or photorealism.
+The inspection camera shows covered chest, upper chest and surrounding skin.
+Nine adjusted patterns use smoothed boundaries, raised binding, thickened edges
+and a body clearance modifier. Static BVH contact counts exclude other clothing.
+The three tested configurations are not evidence of dynamic fit or all combinations.
+Technical shading remains visible outside some short cuts. Strap shapes and trouser
+clearance require review in motion. Sleeves still appear roomy.
+Reference-1.5 contains previous renders for comparison with the same names in Renders.
+All 59 current renders are from Fitting.blend. Start and moved are numerical hat edits.
+No interface screenshots. Technical body angles exclude clothing and retain hair.
+Not accepted for final use. The official 1.4 and original 1.5 archives were preserved.
+
+گزارش آزمون بلندر در لینوکس
+آزمون عددی و رندر واقعی انجام شد. کار با ماوس، چیدمان فارسی و اجرای ویندوز تأیید نشده‌اند.
+پوشش فنی رنگی روی بخشی از مش باقی می‌ماند. بررسی فنی یک نمایش مهندسی است.
+مقایسه‌ها در دو پوشه با نام‌های متناظر هستند. برخوردهای ثبت‌شده مربوط به لباس زیر و بدن در حالت ثابت‌اند.
+CHECK body connected vertices 13380 UV UVMap collapsed UV faces 0
+CHECK clear restore inspect base reselection OK
+CHECK XYZ commit reset cancel after refit OK
+CHECK cotton_set average M garment-body pairs 0
+CHECK cotton_set athletic M garment-body pairs 0
+CHECK cotton_set heavy M garment-body pairs 0
+CHECK lace_set average M garment-body pairs 0
+CHECK lace_set athletic M garment-body pairs 0
+CHECK lace_set heavy M garment-body pairs 0
+CHECK mesh_set average M garment-body pairs 0
+CHECK mesh_set athletic M garment-body pairs 0
+CHECK mesh_set heavy M garment-body pairs 0
+CHECK seam_free average M garment-body pairs 0
+CHECK seam_free athletic M garment-body pairs 0
+CHECK seam_free heavy M garment-body pairs 0
+CHECK training average M garment-body pairs 0
+CHECK training athletic M garment-body pairs 0
+CHECK training heavy M garment-body pairs 0
+CHECK rise average M garment-body pairs 0
+CHECK rise athletic M garment-body pairs 0
+CHECK rise heavy M garment-body pairs 0
+CHECK two_piece average M garment-body pairs 0
+CHECK two_piece athletic M garment-body pairs 0
+CHECK two_piece heavy M garment-body pairs 0
+CHECK one_piece average M garment-body pairs 0
+CHECK one_piece athletic M garment-body pairs 0
+CHECK one_piece heavy M garment-body pairs 0
+CHECK body_suit average M garment-body pairs 0
+CHECK body_suit athletic M garment-body pairs 0
+CHECK body_suit heavy M garment-body pairs 0
+CHECK labels ['en', 'fa']
+CHECK tee trousers average three cuts OK
+CHECK tee trousers slim three cuts OK
+CHECK tee trousers athletic three cuts OK
+CHECK tee trousers muscular three cuts OK
+CHECK tee trousers broad three cuts OK
+CHECK tee trousers heavy three cuts OK
+CHECK tee trousers curvy three cuts OK
+CHECK shirt jeans average three cuts OK
+CHECK shirt jeans slim three cuts OK
+CHECK shirt jeans athletic three cuts OK
+CHECK shirt jeans muscular three cuts OK
+CHECK shirt jeans broad three cuts OK
+CHECK shirt jeans heavy three cuts OK
+CHECK shirt jeans curvy three cuts OK
+CHECK completed
+SAVE REOPEN PASS [[0.010999999940395355, 0.012000000104308128, 0.013000000268220901], [0.023000000044703484, 0.024000000208616257, 0.02500000037252903], [0.9800000190734863, 1.0199999809265137, 1.0099999904632568], 1.0, false]
