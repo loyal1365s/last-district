@@ -1,0 +1,47 @@
+TEST average length error 1.7404556274414062e-05 girth error 5.31329732211816e-06
+TEST slim length error 1.5854835510253906e-05 girth error 1.0783365766542374e-05
+TEST athletic length error 1.3232231140136719e-05 girth error 9.07638547076317e-06
+TEST muscular length error 1.811981201171875e-05 girth error 8.954342604283738e-06
+TEST heavy length error 1.8596649169921875e-05 girth error 1.3031714161115815e-05
+TEST curvy length error 1.728534698486328e-05 girth error 8.399176252282814e-06
+TEST natural length error 1.6450881958007812e-05 girth error 1.3136892022203028e-05
+TEST broad length error 1.621246337890625e-05 girth error 8.591949537617438e-06
+TEST wide length error 1.7404556274414062e-05 girth error 5.31329732211816e-06
+TEST 75 AA 86.0 75.0 outside 0.0
+TEST 75 A 88.0 75.0 outside 0.0
+TEST 75 B 90.0 75.0 outside 0.0
+TEST 75 C 92.0 75.0 outside 0.0
+TEST 75 D 94.0 75.0 outside 0.0
+TEST 75 E 96.0 75.0 outside 0.0
+TEST 75 F 98.0 75.0 outside 0.0
+TEST 75 G 100.0 75.0 outside 0.0
+TEST 75 manual 91.4 75.0 outside 0.0
+TEST 70 A 83.0 70.0 outside 0.0
+TEST 70 B 85.0 70.0 outside 0.0
+TEST 80 B 95.0 80.0 outside 0.0
+TEST 80 C 97.0 80.0 outside 0.0
+TEST 85 D 104.0 85.0 outside 0.0
+TEST 65 A 78.56 65.0 outside 0.0
+TEST 90 B 105.0 90.0 outside 0.0
+TEST 95 B 110.0 95.0 outside 0.0
+TEST 100 B 115.0 97.29 outside 0.0
+TEST six local controls
+TEST height +0.4 cm 0.400604248046875
+TEST span +0.4 cm 0.4004554748535156
+TEST waist +0.4 cm 0.17971038818359375
+TEST abdomen +0.4 cm 0.39701080322265625
+TEST hip +0.4 cm 0.39899444580078125
+TEST arm +0.4 cm 0.3999595642089844
+TEST thigh +0.4 cm 0.4006080627441406
+TEST calf +0.4 cm 0.3997306823730469
+TEST reach +0.4 cm 0.3997230529785156
+TEST inseam +0.4 cm 0.399932861328125
+TEST rib +0.4 cm 0.40018272399902344
+TEST underbust +0.4 cm 0.39947509765625
+TEST chest +0.4 cm 0.39892578125
+TEST clear, restore, inspection, hair, nine items, shirt size/eye/remove/restore, language, keys PASS
+TEST base average pairs 0
+TEST base slim pairs 0
+TEST base athletic pairs 0
+TEST base heavy pairs 0
+SAVE REOPEN PASS [[0.010999999940395355, 0.012000000104308128, 0.013000000268220901], [0.023000000044703484, 0.024000000208616257, 0.02500000037252903], [0.9800000190734863, 1.0199999809265137, 1.0099999904632568], 1.0, false]
