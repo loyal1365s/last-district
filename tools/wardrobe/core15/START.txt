@@ -1,0 +1,59 @@
+FORMA QUICKFIT 1.5  |  Windows x64  |  Blender 4.3.2
+
+راهنمای فارسی
+۱. تمام فایل‌ها را در پوشه‌ای تازه استخراج کنید. نسخهٔ ۱٫۴ را نگه دارید.
+۲. بلندر ۴٫۳٫۲ را نصب کنید و QuickFit.cmd را اجرا کنید. در صورت نیاز
+فایل blender.exe را روی راه‌انداز بکشید. فایل‌های کنار پروژه را جابه‌جا نکنید.
+۳. نشانگر را روی نمای سه‌بعدی ببرید. با N نوار راست و با T نوار چپ را باز کنید.
+در برگهٔ Forma زبان، فرم بدن، مو و پوشش را تغییر دهید. به پیش‌نمایش متریال فرصت بارگذاری بدهید.
+۴. نوار ابزار سمت چپ را از لبهٔ راستش عریض کنید. در حالت باریک، دکمهٔ تنظیمات
+را بزنید. پنل مدیریت لایه‌ها از برگهٔ Forma + در نوار سمت راست هم در دسترس است.
+۵. با کلیک روی نام لایه آن را انتخاب کنید. پنهان‌کردن انتخاب را حفظ می‌کند.
+برداشتن، جایگاه را خالی می‌کند. بازیابی آخرین انتخاب همان جایگاه را برمی‌گرداند.
+برای دیدن پیراهن، کت را مخفی کنید. برای پوشیدن لباس ناسازگار، کت را بردارید.
+با دکمهٔ ترتیب، پیراهن را داخل یا روی شلوار و چکمه را زیر یا روی پاچه قرار دهید.
+۶. روی تصویر مو بزنید. رنگ‌های آماده یا رنگ دلخواه را انتخاب کنید.
+رنگ و شفافیت نیم‌تنه و لگ جدا هستند. صفر یعنی مات و صد یعنی شفاف.
+۷. با دکمهٔ وسط ماوس نما را بچرخانید و با چرخ ماوس بزرگ‌نمایی کنید.
+برای تصویر واقعی رابط، پنل را باز کنید و از منوی Window گزینهٔ Save Screenshot را بزنید.
+تصاویر پوشهٔ Renders خروجی موتور رندر هستند. ارزیابی اندازه‌ها و تماس‌ها تقریبی است.
+
+English
+Extract everything to a new folder. Keep your 1.4 folder intact. Install Blender 4.3.2
+from https://download.blender.org/release/Blender4.3/ or put its portable Blender folder
+beside QuickFit.cmd. Double-click QuickFit.cmd or drag blender.exe onto it.
+Only run trusted bundled scripts. No add-on, Unreal, network or global auto-run setting required.
+Manual fallback: open Fitting.blend and run preview.py once from the Text Editor with Alt+P.
+The launcher also sets the included OFL font for this factory-startup session.
+
+In Layout hover over the viewport. T shows the left toolbar, N the right sidebar.
+Widen the left toolbar for layer names and actions. Its compact settings button opens
+the same controls. Alternatively open Forma + on the right. Click a layer to highlight it.
+Hide keeps the current choice. Remove clears its slot. Restore brings the last item back.
+Use the shirt or boot order action with bottoms equipped. A jacket stays outside a shirt.
+Clothing hidden beneath another garment retains its settings. Remove incompatible outerwear
+before changing to an unsupported top. The generic accessories slot is reserved.
+Choose hair and color from Forma. A custom swatch overrides the preset. The base layers
+Use Material Preview for alpha and skin. Middle drag orbits, scroll zooms. F12 renders
+the last inspection camera. Window > Save Screenshot captures the actual UI on your PC.
+Closing without saving preserves defaults. Use Save As in the same folder to retain thumbnails.
+
+۱٫۵ • در پنل Forma لباس زیر را انتخاب کنید. برای مشاهدهٔ الگو، بالاتنه، پایین‌تنه
+و کت را بردارید. انتخاب لباس زیر نمایش دو لایهٔ پایه را متوقف می‌کند. با برداشتن آن
+تنظیمات قبلی لایه‌های پایه برمی‌گردد. برای خالی بودن جایگاه‌ها، آن‌ها را هم بردارید.
+در Forma + نام آیتم را بزنید و به بالای پنل بروید. تنظیمات آیتم انتخابی آنجاست.
+موقعیت به متر، چرخش و مقیاس مستقل است. با برداشتن حفظ تناسب، سه محور جدا می‌شوند.
+بازنشانی تبدیل یا Ctrl+Z برای برگشت. قفل برای حفاظت از ویرایش آیتم در پنل است.
+برای تغییر نوع پارچه دکمهٔ نام پارچه را بزنید. کدری و شفافیت مکمل هم هستند.
+برای مشاهدهٔ جنس، نمای Material Preview را فعال کنید. ماسک پوشش اختیاری فقط برای
+مرکز لباس پایهٔ مات بدون جابه‌جایی است. رنگ فنی ثابت روی بخش‌هایی از مش پیوسته
+باقی می‌ماند. تصاویر فنی برای بررسی هندسه‌اند. اندازه و تماس‌ها تخمینی‌اند.
+
+1.5 • Choose Underwear in Forma. Remove top, bottom and outerwear to inspect it.
+Underwear suppresses both base items until removed. Clear bases separately for empty slots.
+Select the item name in Forma + and scroll to the top for edits. Position uses meters.
+Unlink proportions for XYZ scaling. Reset transform or Ctrl+Z to revert. Lock protects panel edits.
+Click the fabric name to cycle presets. Opacity and transparency are complementary.
+The optional mask affects only the center under opaque untransformed base pieces.
+Permanent technical shading is on the continuous body itself. No separate liner mesh.
+Fit allowances are estimates. This is static fitting, not physically simulated fabric.
