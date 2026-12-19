@@ -1,0 +1,64 @@
+QuickFit 1.5 • Linux • Blender 4.3.2 • CPU Cycles
+آزمایش‌های پس‌زمینه با آزمون رابط ویندوز تفاوت دارند. مش یکپارچه است ولی تماس هندسی باقی مانده است.
+بافت فنی روی خود مش قرار دارد. نمای topology نمایش مهندسی است. شبیه‌سازی دینامیک انجام نشده است.
+در هر دو نسخه، قاب‌های مقایسه با نام‌های دارای پسوند 14 و 15 مشخص شده‌اند.
+Windows launcher, mouse interaction, RTL layout on screen, undo stack, and performance remain unverified.
+No GUI screenshot. Camera tests use a stored Blender VIEW_3D space in background mode.
+Fitting.blend is the actual project. The render scripts change only the in-memory inspection scene.
+50 PNGs include five prior reference renders. Inspection images use static poses.
+Topology, hand and feet show technical surface inspection. The hand frame is partial.
+The blue technical regions can show outside some cuts. The jacket sleeves remain roomy.
+Facial detail changes are subtle. No photorealism certification. No head replacement UI.
+Contact counts are BVH overlapping face pairs, not visible clipping counts.
+Full stack includes hair, cotton set, jeans, boots, shirt and jacket. Hair roots and
+intentional overlaps contribute. The single-garment pass excludes hair, bases and all other slots.
+Before the last thigh correction the average stack measured 8884 and heavy 9202.
+The last correction resolved visible bodysuit patches in the inspected sheer jacket front view.
+Recheck at extreme body settings. Underwear patterns use shared nominal M dimensions
+83/72/96 cm and provisional size steps, not verified retail or bespoke measurements.
+Seven fabric graphs tested via preset switching. Body sliders set individually.
+Layer checks exercise eye, remove, restore, lock, position, rotation, linked scale and reset.
+Base items checked separately for removal, restore and optional masking.
+No claim of interactive use, real cloth physics or complete collision freedom.
+TEST manifold 13380 neck links 52
+TEST previews 37 unpacked []
+TEST language fa
+TEST language en
+TEST cotton_set L heavy pairs 1101
+TEST lace_set XL heavy pairs 1269
+TEST mesh_set S heavy pairs 786
+TEST seam_free M heavy pairs 799
+TEST training L heavy pairs 1277
+TEST rise XL heavy pairs 1514
+TEST two_piece S heavy pairs 525
+TEST one_piece M heavy pairs 1124
+TEST body_suit L heavy pairs 1433
+TEST body controls 11
+TEST layer bottom
+TEST layer top
+TEST layer outer
+TEST layer head
+TEST layer feet
+TEST layer under
+TEST layer hair
+TEST average stack pairs 6248
+TEST slim stack pairs 6172
+TEST athletic stack pairs 6179
+TEST muscular stack pairs 6277
+TEST broad stack pairs 6280
+TEST heavy stack pairs 6240
+TEST curvy stack pairs 6256
+TEST PASS 36
+TEST cotton_set heavy M, body vs garment only 40
+TEST lace_set heavy M, body vs garment only 40
+TEST mesh_set heavy M, body vs garment only 40
+TEST seam_free heavy M, body vs garment only 40
+TEST training heavy M, body vs garment only 40
+TEST rise heavy M, body vs garment only 40
+TEST two_piece heavy M, body vs garment only 40
+TEST one_piece heavy M, body vs garment only 40
+TEST body_suit heavy M, body vs garment only 40
+TEST front (0.0, -3.0, 0.8199999928474426)
+TEST side (3.0, 0.0, 0.8199999928474426)
+TEST rear (0.0, 3.0, 0.8199999928474426)
+TEST camera and order callbacks PASS
