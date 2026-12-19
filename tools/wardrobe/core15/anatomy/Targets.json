@@ -1,0 +1,23 @@
+{
+  "breast/female-young-averagemuscle-averageweight-maxcup-averagefirmness": "70e67e082034a80cb6a88abac95d6e11d305f769c98f2d70374dea97fa98c604",
+  "breast/female-young-averagemuscle-averageweight-mincup-averagefirmness": "d891d82f4514e72f7d5691d8c83b934a195006ecd7b37954158b7b5fd9fb0804",
+  "chin/chin-bones-incr": "72c76aeb7956fb083aaf0d5efa00b2cdfa0f328eefc01d5e28f4610719de50c3",
+  "asym/asym-mouth-1-l": "1918f8fac659202600b0698aebd9c190fa9e5133f6766981b7972f077bdddfae",
+  "stomach/stomach-tone-incr": "a40bfc3398ef6907600b439e18dae77469db15482353c8fffe0c85b0fdb276d1",
+  "cheek/l-cheek-bones-incr": "ea5aa60abcc2926e61cdabf5d40701c2b23b3f8027f949cea0b80bcbc55df301",
+  "cheek/l-cheek-volume-decr": "202ff036e39abea154e0896ad34641184c5e8b77610dca9e1e8e4ce4a5db1bc4",
+  "hands/l-hand-fingers-diameter-decr": "72ce65af9a94ac794949dc1a4ec6b0c5f3b4dd739b6cc17b9076cc63202e26e7",
+  "hands/l-hand-fingers-distance-incr": "dec8ae7992c07aaae53a2910125d0bfb9c3d025f8b404c59df0ebfd153b34ecb",
+  "legs/l-lowerleg-muscle-incr": "3b88ac764ddc456ce242ece72f7d24a0037c0eef448359b06d0327fa79a4b29c",
+  "legs/l-upperleg-muscle-incr": "c8af86a15d35ac926f2526c3fc532d70e43a3390de7f65468642ac5558bbf27b",
+  "arms/l-upperarm-shoulder-muscle-incr": "1e72cedbf6d72bcc70dcf360444f2c1f8aa214d49839e4fefcfa9a9320febd9d",
+  "arms/l-lowerarm-muscle-incr": "29077b022632174656b8404ae12f68f62059f2fbc774b24885ec5b7460b72992",
+  "cheek/r-cheek-bones-incr": "c608528b9e5e1c670179cfb502dab3d9478a77bb942f7c8186cd072a7369e9b9",
+  "cheek/r-cheek-volume-decr": "ea12455c7a85e7b3b5e6e4882b4b68823a00bcaef4ea048cc49be452a139c1bc",
+  "hands/r-hand-fingers-diameter-decr": "3d940e2194c3b46cffc866b99edaa2ca8b5c8c34bcf5eb64959524bfdfd28076",
+  "hands/r-hand-fingers-distance-incr": "874ccc270155e561b5ae24d89e931f5c039b610fcddf572270b2a6c212341276",
+  "legs/r-lowerleg-muscle-incr": "f8b7d141649b12b4cd8c37c7606d14daac692e7abfa72cea66b79f1672d4ab2a",
+  "legs/r-upperleg-muscle-incr": "a96b25430155374568d72b1efd12443aeb2fa0c78a11c1a4d198a03a986c088f",
+  "arms/r-upperarm-shoulder-muscle-incr": "eefa8f598b81959bc8ee4b4a9ef7678c5e3a56fcf5333d13e26500047e9796b0",
+  "arms/r-lowerarm-muscle-incr": "84777a42af2cefbabcea15820c61dfd23a800d9a2583b23d063a1566052da226"
+}
